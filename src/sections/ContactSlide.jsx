@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Check,
   CheckCircle2,
+  Code2,
   Copy,
   Github,
   Languages,
@@ -12,7 +13,6 @@ import {
   MapPin,
   Phone,
   Send,
-  Code2,
   Terminal,
 } from 'lucide-react';
 import Footer from '../components/Footer';
@@ -105,77 +105,102 @@ export default function ContactSlide({ onSelectSlide }) {
   return (
     <section
       id="contact"
-      className="mx-auto w-full max-w-7xl py-6 sm:py-10"
+      className="mx-auto w-full max-w-7xl scroll-mt-20 py-8 sm:py-12"
       aria-label="Contact"
     >
       <SlideHeader
-        badge="Contact"
+        badge="Get in touch"
         title={contactData.heading}
         subtitle={contactData.description}
       />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Direct Contact Details & Languages */}
-        <div className="space-y-4 lg:col-span-5">
-          <SectionCard variant="orange">
-            <h3 className="font-display text-lg font-bold text-slate-900">
-              Direct Contact Information
-            </h3>
+      {/* Reference-style 2+3 Grid Layout */}
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-5">
+        {/* Left 2 Columns: Individual Glow Contact Cards */}
+        <div className="space-y-4 lg:col-span-2">
+          <SectionCard variant="white" className="flex items-center justify-between gap-3 p-4 sm:p-5">
+            <a
+              href={`mailto:${personalInfo.email}`}
+              className="flex min-w-0 items-center gap-3.5"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                <Mail className="h-5 w-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Email
+                </span>
+                <span className="block truncate text-sm font-semibold text-slate-800 hover:text-orange-600">
+                  {personalInfo.email}
+                </span>
+              </span>
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+          </SectionCard>
 
-            <div className="mt-4 space-y-3">
-              {/* Email */}
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-orange-200 bg-white p-3">
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="flex min-w-0 items-center gap-3 text-sm font-semibold text-slate-800 hover:text-orange-600"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
-                    <Mail className="h-4 w-4" />
-                  </span>
-                  <span className="truncate">{personalInfo.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+          <SectionCard variant="white" className="p-4 sm:p-5">
+            <a href={personalInfo.phoneHref} className="flex items-center gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                <Phone className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Phone
+                </span>
+                <span className="block text-sm font-semibold text-slate-800 hover:text-orange-600">
+                  {personalInfo.phone}
+                </span>
+              </span>
+            </a>
+          </SectionCard>
+
+          <SectionCard variant="white" className="p-4 sm:p-5">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <div>
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Location
+                </span>
+                <span className="block text-sm font-semibold text-slate-800">
+                  {personalInfo.location}
+                </span>
               </div>
+            </div>
+          </SectionCard>
 
-              {/* Phone */}
-              <a
-                href={personalInfo.phoneHref}
-                className="flex items-center gap-3 rounded-xl border border-orange-200 bg-white p-3 text-sm font-semibold text-slate-800 transition-colors hover:border-orange-400 hover:text-orange-600"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
-                  <Phone className="h-4 w-4" />
-                </span>
-                <span>{personalInfo.phone}</span>
-              </a>
-
-              {/* Location */}
-              <div className="flex items-center gap-3 rounded-xl border border-orange-200 bg-white p-3 text-sm font-semibold text-slate-800">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
-                  <MapPin className="h-4 w-4" />
-                </span>
-                <span>{personalInfo.location}</span>
+          <SectionCard variant="orange" className="p-4 sm:p-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-600 shadow-xs">
+                <Languages className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-700">
+                  Languages
+                </p>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {languagesData.map((lang) => (
+                    <span
+                      key={lang}
+                      className="rounded-full border border-orange-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-800"
+                    >
+                      {lang}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            {/* Social Cards */}
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
+            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-orange-200/80 pt-4">
               {personalInfo.socials.map((social) => {
                 const Icon = iconMap[social.icon] || Github;
                 return (
@@ -184,43 +209,19 @@ export default function ContactSlide({ onSelectSlide }) {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 rounded-xl border border-orange-200 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-400 hover:text-orange-600"
+                    className="flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-orange-400 hover:text-orange-600"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-orange-500" />
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-orange-500" />
                     <span className="truncate">{social.label}</span>
                   </a>
                 );
               })}
             </div>
           </SectionCard>
-
-          {/* Languages Card */}
-          <SectionCard variant="white">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
-                <Languages className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="font-display text-base font-bold text-slate-900">
-                  Languages
-                </h3>
-                <div className="mt-1.5 flex flex-wrap gap-2">
-                  {languagesData.map((lang) => (
-                    <span
-                      key={lang}
-                      className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-700"
-                    >
-                      {lang}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </SectionCard>
         </div>
 
-        {/* Contact Form Card */}
-        <SectionCard variant="white" className="lg:col-span-7">
+        {/* Right 3 Columns: Web3Forms Message Card */}
+        <SectionCard variant="white" className="lg:col-span-3">
           <h3 className="font-display text-xl font-bold text-slate-900">
             Send a Message
           </h3>
@@ -239,6 +240,7 @@ export default function ContactSlide({ onSelectSlide }) {
               className="hidden"
               aria-hidden="true"
             />
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -255,7 +257,7 @@ export default function ContactSlide({ onSelectSlide }) {
                   value={formState.name}
                   onChange={handleChange}
                   placeholder="Enter your name"
-                  className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>
 
@@ -274,7 +276,7 @@ export default function ContactSlide({ onSelectSlide }) {
                   value={formState.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
+                  className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>
             </div>
@@ -294,7 +296,7 @@ export default function ContactSlide({ onSelectSlide }) {
                 value={formState.subject}
                 onChange={handleChange}
                 placeholder="Internship / Software Role / Collaboration"
-                className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
+                className="w-full rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
               />
             </div>
 
@@ -313,7 +315,7 @@ export default function ContactSlide({ onSelectSlide }) {
                 value={formState.message}
                 onChange={handleChange}
                 placeholder="Write your message here..."
-                className="w-full resize-y rounded-xl border border-orange-200 bg-orange-50/30 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition-colors focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
+                className="w-full resize-none rounded-xl border border-orange-200 bg-orange-50/30 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20"
               />
             </div>
 
@@ -348,7 +350,7 @@ export default function ContactSlide({ onSelectSlide }) {
             <button
               type="submit"
               disabled={submitState.status === 'submitting'}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-orange-500/25 transition-all hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-all hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
             >
               {submitState.status === 'submitting' ? (
                 <>

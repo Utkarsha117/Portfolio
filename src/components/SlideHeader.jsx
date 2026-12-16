@@ -1,15 +1,20 @@
 export default function SlideHeader({ badge, title, subtitle }) {
+  const words = title.trim().split(' ');
+  const leading = words.slice(0, -1).join(' ');
+  const lastWord = words[words.length - 1] || '';
+
   return (
-    <div className="mb-6 sm:mb-8">
-      <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600">
-        <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+    <div className="mb-10 text-center sm:mb-12">
+      <span className="mb-3 inline-block font-mono text-xs font-semibold uppercase tracking-[0.25em] text-orange-600 sm:text-sm">
         {badge}
       </span>
-      <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-        {title}
+      <h2 className="section-heading font-display text-slate-900">
+        {leading && <span>{leading} </span>}
+        <span className="text-gradient">{lastWord}</span>
       </h2>
+      <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-400" />
       {subtitle && (
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
           {subtitle}
         </p>
       )}
