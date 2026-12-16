@@ -1,5 +1,5 @@
-import { Github, Linkedin, Code2, Terminal } from 'lucide-react';
-import { personalInfo, slidesMeta } from '../data/portfolioData';
+import { Code2, Github, Linkedin, Terminal } from 'lucide-react';
+import { navSections, personalInfo } from '../data/portfolioData';
 
 const iconMap = {
   github: Github,
@@ -8,43 +8,46 @@ const iconMap = {
   terminal: Terminal,
 };
 
-export default function Footer({ onSelectSlide }) {
+export default function Footer({ onNavigate }) {
   return (
-    <footer className="mt-8 rounded-2xl border border-orange-200 bg-orange-50/70 p-6">
-      <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+    <footer className="border-t border-[#393126] bg-[#0B0B0B] py-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-500 font-display text-xs font-extrabold text-white">
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4AF70]/50 bg-[#191713] font-display text-xs font-extrabold text-[#D4AF70]">
               {personalInfo.initials}
             </span>
             <div>
-              <p className="font-display text-base font-bold text-slate-900">
+              <p className="font-display text-base font-bold text-[#F5F1E8]">
                 {personalInfo.name}
               </p>
-              <p className="text-xs text-slate-600">{personalInfo.location}</p>
+              <p className="text-xs text-[#B8B4AD]">{personalInfo.location}</p>
             </div>
           </div>
-          <p className="mt-3 text-xs text-slate-500">
-            © {new Date().getFullYear()} {personalInfo.name}. Built with React, Vite & Tailwind CSS.
+          <p className="mt-3 text-xs text-[#B8B4AD]">
+            © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
           </p>
         </div>
 
         {/* Quick Navigation */}
         <div className="flex flex-wrap gap-2">
-          {slidesMeta.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              onClick={() => onSelectSlide(index)}
-              className="rounded-lg border border-orange-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:border-orange-400 hover:text-orange-600"
+          {navSections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(section.id);
+              }}
+              className="rounded-lg border border-[#393126] bg-[#191713] px-3 py-1 text-xs font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A]"
             >
-              {slide.label}
-            </button>
+              {section.label}
+            </a>
           ))}
         </div>
 
-        {/* Social Links */}
-        <div className="flex items-center gap-2">
+        {/* Social Media Links */}
+        <div className="flex items-center gap-2.5">
           {personalInfo.socials.map((social) => {
             const Icon = iconMap[social.icon] || Github;
             return (
@@ -55,7 +58,7 @@ export default function Footer({ onSelectSlide }) {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-orange-200 bg-white text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-400 hover:bg-orange-500 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#393126] bg-[#191713] text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
               >
                 <Icon className="h-4 w-4" />
               </a>

@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import SlideControls from './components/SlideControls';
-import { slidesMeta } from './data/portfolioData';
+import { navSections } from './data/portfolioData';
 import AboutSlide from './sections/AboutSlide';
 import AchievementsSlide from './sections/AchievementsSlide';
 import ContactSlide from './sections/ContactSlide';
@@ -11,149 +11,59 @@ import HeroSlide from './sections/HeroSlide';
 import ProjectsSlide from './sections/ProjectsSlide';
 import SkillsSlide from './sections/SkillsSlide';
 
-function getInitialSlideIndex() {
-  if (typeof window === 'undefined') return 0;
-  const hash = window.location.hash.replace('#', '').toLowerCase();
-  const found = slidesMeta.findIndex((s) => s.id === hash);
-  return found >= 0 ? found : 0;
-}
-
 export default function App() {
-  const [activeSlide, setActiveSlide] = useState(getInitialSlideIndex);
-  const [viewMode, setViewMode] = useState('slides');
-  const slideRefs = useRef([]);
-  const touchStartRef = useRef({ x: 0, y: 0 });
+  const [activeSection, setActiveSection] = useState('home');
 
-  const goToSlide = useCallback(
-    (index) => {
-      const clamped = Math.max(0, Math.min(slidesMeta.length - 1, index));
-      if (viewMode === 'scroll') {
-        const targetId = slidesMeta[clamped].id;
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        return;
-      }
-      setActiveSlide(clamped);
-      const targetRef = slideRefs.current[clamped];
-      if (targetRef) {
-        targetRef.scrollTo({ top: 0, behavior: 'auto' });
-      }
-      const nextHash = `#${slidesMeta[clamped].id}`;
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', nextHash);
-      }
-    },
-    [viewMode]
-  );
-
-  const handlePrev = useCallback(() => {
-    goToSlide(activeSlide - 1);
-  }, [activeSlide, goToSlide]);
-
-  const handleNext = useCallback(() => {
-    goToSlide(activeSlide + 1);
-  }, [activeSlide, goToSlide]);
-
-  useEffect(() => {
-    if (viewMode !== 'slides') return undefined;
-    const handleKeyDown = (e) => {
-      const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        goToSlide(activeSlide + 1);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        goToSlide(activeSlide - 1);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeSlide, goToSlide, viewMode]);
-
-  const handleTouchStart = (e) => {
-    const touch = e.touches[0];
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-  };
-
-  const handleTouchEnd = (e) => {
-    if (viewMode !== 'slides') return;
-    const touch = e.changedTouches[0];
-    const deltaX = touch.clientX - touchStartRef.current.x;
-    const deltaY = touch.clientY - touchStartRef.current.y;
-    if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
-      if (deltaX < 0) {
-        goToSlide(activeSlide + 1);
-      } else {
-        goToSlide(activeSlide - 1);
+  const scrollToSection = useCallback((sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setActiveSection(sectionId);
+      if (window.location.hash !== `#${sectionId}`) {
+        window.history.replaceState(null, '', `#${sectionId}`);
       }
     }
-  };
+  }, []);
 
-  const toggleViewMode = () => {
-    setViewMode((prev) => (prev === 'slides' ? 'scroll' : 'slides'));
-  };
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-35% 0px -50% 0px',
+        threshold: 0.01,
+      }
+    );
 
-  const slideComponents = [
-    <HeroSlide key="home" onGoToSlide={goToSlide} />,
-    <AboutSlide key="about" />,
-    <SkillsSlide key="skills" />,
-    <ProjectsSlide key="projects" />,
-    <ExperienceSlide key="experience" />,
-    <EducationSlide key="education" />,
-    <AchievementsSlide key="achievements" />,
-    <ContactSlide key="contact" onSelectSlide={goToSlide} />,
-  ];
+    navSections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Navbar
-        activeSlide={activeSlide}
-        onSelectSlide={goToSlide}
-        viewMode={viewMode}
-        onToggleViewMode={toggleViewMode}
-      />
+    <div className="flex min-h-screen flex-col bg-[#0B0B0B] text-[#F5F1E8]">
+      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      {viewMode === 'slides' ? (
-        <>
-          <main
-            className="relative flex-1 overflow-hidden bg-gradient-to-b from-white via-white to-orange-50/30"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div
-              className="flex h-[calc(100dvh-4rem-3.75rem)] w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-            >
-              {slideComponents.map((SlideComponent, index) => (
-                <div
-                  key={slidesMeta[index].id}
-                  ref={(el) => {
-                    slideRefs.current[index] = el;
-                  }}
-                  aria-hidden={index !== activeSlide}
-                  className="slide-scroll h-full w-full shrink-0 overflow-y-auto px-4 sm:px-6 lg:px-8"
-                >
-                  {SlideComponent}
-                </div>
-              ))}
-            </div>
-          </main>
+      <main className="flex-1">
+        <HeroSlide onNavigate={scrollToSection} />
+        <AboutSlide />
+        <SkillsSlide />
+        <ProjectsSlide />
+        <ExperienceSlide />
+        <EducationSlide />
+        <AchievementsSlide />
+        <ContactSlide />
+      </main>
 
-          <SlideControls
-            activeSlide={activeSlide}
-            onPrev={handlePrev}
-            onNext={handleNext}
-            onSelectSlide={goToSlide}
-          />
-        </>
-      ) : (
-        <main className="flex-1 divide-y divide-orange-100 bg-gradient-to-b from-white via-white to-orange-50/30 px-4 sm:px-6 lg:px-8">
-          {slideComponents}
-        </main>
-      )}
+      <Footer onNavigate={scrollToSection} />
     </div>
   );
 }

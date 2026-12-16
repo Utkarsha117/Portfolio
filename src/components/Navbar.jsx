@@ -1,93 +1,71 @@
 import { useState } from 'react';
-import { Download, Menu, X, Columns3, LayoutList } from 'lucide-react';
-import { personalInfo, slidesMeta } from '../data/portfolioData';
+import { Download, Menu, X } from 'lucide-react';
+import { navSections, personalInfo } from '../data/portfolioData';
 
-export default function Navbar({
-  activeSlide,
-  onSelectSlide,
-  viewMode,
-  onToggleViewMode,
-}) {
+export default function Navbar({ activeSection, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleNavClick = (index) => {
-    onSelectSlide(index);
+  const handleNavClick = (sectionId) => {
+    onNavigate(sectionId);
     setMobileOpen(false);
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-orange-100 bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#393126] bg-[#0B0B0B]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <button
-          type="button"
-          onClick={() => handleNavClick(0)}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
-          aria-label="Go to Home slide"
+        {/* Brand Monogram & Full Name */}
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('home');
+          }}
+          className="group flex items-center gap-3 text-left focus:outline-none"
+          aria-label="Scroll to top"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 font-display text-sm font-extrabold text-white shadow-sm shadow-orange-500/25 transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF70]/50 bg-[#191713] font-display text-sm font-extrabold text-[#D4AF70] transition-colors duration-200 group-hover:border-[#E8C98A] group-hover:text-[#E8C98A]">
             {personalInfo.initials}
           </span>
           <div className="hidden sm:block lg:hidden xl:block">
-            <p className="font-display text-xs font-bold leading-tight text-slate-900 sm:text-sm">
+            <p className="font-display text-xs font-bold leading-tight text-[#F5F1E8] sm:text-sm">
               {personalInfo.name}
             </p>
-            <p className="text-[11px] font-medium text-orange-600">
+            <p className="text-[11px] font-medium text-[#D4AF70]">
               IT Undergraduate
             </p>
           </div>
-        </button>
+        </a>
 
-        {/* Desktop Nav Links */}
+        {/* Desktop Links */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-          {slidesMeta.map((slide, index) => {
-            const isActive = viewMode === 'slides' && activeSlide === index;
+          {navSections.map((section) => {
+            const isActive = activeSection === section.id;
             return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => handleNavClick(index)}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(section.id);
+                }}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? 'bg-orange-500 text-white shadow-sm shadow-orange-500/25'
-                    : 'text-slate-600 hover:bg-orange-50 hover:text-orange-600'
+                    ? 'border border-[#D4AF70]/45 bg-[#191713] text-[#E8C98A]'
+                    : 'border border-transparent text-[#B8B4AD] hover:bg-[#191713] hover:text-[#F5F1E8]'
                 }`}
               >
-                {slide.label}
-              </button>
+                {section.label}
+              </a>
             );
           })}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleViewMode}
-            title={
-              viewMode === 'slides'
-                ? 'Switch to All-Sections Scroll View'
-                : 'Switch to Left-to-Right Slide View'
-            }
-            className="inline-flex items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-semibold text-orange-700 transition-colors hover:border-orange-300 hover:bg-orange-100"
-          >
-            {viewMode === 'slides' ? (
-              <>
-                <LayoutList className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">All Cards</span>
-              </>
-            ) : (
-              <>
-                <Columns3 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Slide View</span>
-              </>
-            )}
-          </button>
-
+        {/* Resume CTA + Mobile Menu Toggle */}
+        <div className="flex items-center gap-2.5">
           <a
             href={personalInfo.resumePath}
             download="Utkarsha_Ghanvat_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-orange-500/25 transition-all hover:bg-orange-600 active:scale-[0.98] sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#D4AF70] to-[#E8C98A] px-4 py-2 text-xs font-bold text-[#0B0B0B] transition-all hover:opacity-90 active:scale-[0.98] sm:text-sm"
           >
             <Download className="h-4 w-4" />
             <span>Resume</span>
@@ -96,7 +74,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-xl border border-orange-200 p-2 text-slate-700 hover:bg-orange-50 hover:text-orange-600 lg:hidden"
+            className="inline-flex items-center justify-center rounded-xl border border-[#393126] bg-[#191713] p-2 text-[#F5F1E8] transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A] lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
@@ -107,30 +85,29 @@ export default function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="border-t border-orange-100 bg-white px-4 py-3 lg:hidden">
+        <div className="border-t border-[#393126] bg-[#0B0B0B] px-4 py-4 lg:hidden">
           <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
-            {slidesMeta.map((slide, index) => {
-              const isActive = viewMode === 'slides' && activeSlide === index;
+            {navSections.map((section, index) => {
+              const isActive = activeSection === section.id;
               return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => handleNavClick(index)}
-                  className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(section.id);
+                  }}
+                  className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-orange-500 text-white shadow-sm'
-                      : 'border border-orange-100 bg-orange-50/50 text-slate-700 hover:bg-orange-100 hover:text-orange-700'
+                      ? 'border-[#D4AF70]/60 bg-[#191713] text-[#E8C98A]'
+                      : 'border-[#393126] bg-[#141414] text-[#B8B4AD] hover:border-[#D4AF70]/40 hover:text-[#F5F1E8]'
                   }`}
                 >
-                  <span>{slide.label}</span>
-                  <span
-                    className={`text-[11px] font-semibold ${
-                      isActive ? 'text-orange-100' : 'text-orange-500'
-                    }`}
-                  >
+                  <span>{section.label}</span>
+                  <span className="font-mono text-[11px] text-[#D4AF70]">
                     0{index + 1}
                   </span>
-                </button>
+                </a>
               );
             })}
           </nav>

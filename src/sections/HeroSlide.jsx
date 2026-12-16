@@ -1,5 +1,5 @@
 import {
-  ChevronRight,
+  ChevronDown,
   Code2,
   Download,
   ExternalLink,
@@ -7,10 +7,10 @@ import {
   Github,
   Linkedin,
   Mail,
-  Sparkles,
+  MapPin,
   Terminal,
 } from 'lucide-react';
-import profileImg from '../assets/profile.jpg';
+import profileBlurredImg from '../assets/profile-blurred.jpg';
 import { personalInfo } from '../data/portfolioData';
 
 const iconMap = {
@@ -20,60 +20,55 @@ const iconMap = {
   terminal: Terminal,
 };
 
-export default function HeroSlide({ onGoToSlide }) {
+export default function HeroSlide({ onNavigate }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-full items-center overflow-hidden py-8 sm:py-12"
+      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-[#0B0B0B] py-14 sm:py-20"
       aria-label="Home"
     >
-      {/* Subtle radial-masked grid & soft orange ambient orbs */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="animate-float-slow absolute -top-28 -left-28 h-[24rem] w-[24rem] rounded-full bg-orange-300/30 blur-[110px]" />
-        <div className="absolute top-1/4 -right-32 h-[26rem] w-[26rem] rounded-full bg-amber-300/25 blur-[120px]" />
-        <div
-          className="absolute inset-0 opacity-[0.45]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(249, 115, 22, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(249, 115, 22, 0.08) 1px, transparent 1px)',
-            backgroundSize: '56px 56px',
-            maskImage: 'radial-gradient(ellipse 80% 65% at 50% 45%, black, transparent)',
-            WebkitMaskImage: 'radial-gradient(ellipse 80% 65% at 50% 45%, black, transparent)',
-          }}
-        />
-      </div>
+      {/* Minimal architectural gold hairline grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-45"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(212, 175, 112, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 112, 0.05) 1px, transparent 1px)',
+          backgroundSize: '64px 64px',
+          maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, black, transparent)',
+          WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, black, transparent)',
+        }}
+      />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col-reverse items-center gap-12 lg:flex-row lg:gap-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col-reverse items-center justify-between gap-12 px-4 sm:px-6 lg:flex-row lg:gap-16 lg:px-8">
         {/* Intro Column */}
-        <div className="max-w-3xl text-center lg:text-left">
-          <div className="mb-5 flex justify-center lg:justify-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-300/70 bg-orange-50 px-4 py-1.5 text-xs font-semibold text-orange-700 shadow-xs sm:text-sm">
-              <Sparkles className="h-3.5 w-3.5 text-orange-500" />
-              <span>Welcome to my portfolio</span>
+        <div className="animate-fade-up max-w-3xl text-center lg:text-left">
+          <div className="mb-6 flex justify-center lg:justify-start">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#191713] px-4 py-1.5 text-xs font-medium text-[#E8C98A] sm:text-sm">
+              <MapPin className="h-3.5 w-3.5 text-[#D4AF70]" />
+              <span>{personalInfo.location}</span>
             </span>
           </div>
 
-          <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-5xl xl:text-6xl">
+          <h1 className="font-display text-3xl font-extrabold leading-[1.14] tracking-tight text-[#F5F1E8] sm:text-5xl lg:text-[3.25rem] xl:text-6xl">
             Hi, I&apos;m{' '}
-            <span className="text-gradient animate-gradient-x">
-              {personalInfo.name}
-            </span>
+            <span className="text-gold-gradient">{personalInfo.name}</span>
           </h1>
 
-          <p className="mt-4 font-display text-lg font-semibold text-slate-700 sm:text-2xl">
+          <p className="mt-5 font-display text-lg font-semibold text-[#D4AF70] sm:text-2xl">
             {personalInfo.role}
           </p>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#B8B4AD] sm:text-lg lg:mx-0">
             {personalInfo.heroDescription}
           </p>
 
-          {/* Rounded-full Pill CTA Row */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+          {/* Primary & Secondary CTAs */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
             <button
               type="button"
-              onClick={() => onGoToSlide(3)}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition-all hover:scale-105 hover:shadow-orange-500/45"
+              onClick={() => onNavigate('projects')}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF70] to-[#E8C98A] px-6 py-3 text-sm font-bold text-[#0B0B0B] transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5"
             >
               <FolderGit2 className="h-4 w-4" />
               <span>View My Projects</span>
@@ -81,19 +76,19 @@ export default function HeroSlide({ onGoToSlide }) {
 
             <button
               type="button"
-              onClick={() => onGoToSlide(7)}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-400/50 bg-orange-50 px-6 py-3 text-sm font-semibold text-orange-700 transition-all hover:scale-105 hover:bg-orange-100"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF70]/50 bg-[#191713] px-6 py-3 text-sm font-semibold text-[#E8C98A] transition-all duration-300 hover:border-[#E8C98A] hover:-translate-y-0.5"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4 text-[#D4AF70]" />
               <span>Contact Me</span>
             </button>
 
             <a
               href={personalInfo.resumePath}
               download="Utkarsha_Ghanvat_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 shadow-xs transition-all hover:scale-105 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+              className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F5F1E8] transition-all duration-300 hover:border-[#D4AF70]/60 hover:text-[#E8C98A] hover:-translate-y-0.5"
             >
-              <Download className="h-4 w-4 text-orange-500" />
+              <Download className="h-4 w-4 text-[#D4AF70]" />
               <span>Download Resume</span>
             </a>
 
@@ -101,15 +96,15 @@ export default function HeroSlide({ onGoToSlide }) {
               href={personalInfo.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-xs transition-all hover:scale-105 hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+              className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#141414] px-5 py-3 text-sm font-semibold text-[#B8B4AD] transition-all duration-300 hover:border-[#D4AF70]/60 hover:text-[#F5F1E8] hover:-translate-y-0.5"
             >
-              <ExternalLink className="h-4 w-4 text-orange-500" />
+              <ExternalLink className="h-4 w-4 text-[#D4AF70]" />
               <span>View Resume</span>
             </a>
           </div>
 
-          {/* Social Pills + Slide Hint */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+          {/* Profile Links Row */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
             {personalInfo.socials.map((social) => {
               const Icon = iconMap[social.icon] || Github;
               return (
@@ -118,44 +113,44 @@ export default function HeroSlide({ onGoToSlide }) {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-400 hover:bg-orange-50 hover:text-orange-600"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#191713] px-3.5 py-1.5 text-xs font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-orange-500" />
+                  <Icon className="h-3.5 w-3.5 text-[#D4AF70]" />
                   <span>{social.label}</span>
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => onGoToSlide(1)}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold text-orange-600 transition-colors hover:bg-orange-50"
-            >
-              <span>Explore Slides</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
           </div>
         </div>
 
-        {/* Enlarged Circular Profile Picture with Halo Ring & Floating Pill */}
-        <div className="relative shrink-0">
-          <div
-            aria-hidden="true"
-            className="animate-pulse absolute -inset-6 rounded-full bg-gradient-to-br from-orange-400/35 via-amber-400/30 to-orange-500/35 blur-2xl"
-          />
-          <div className="animate-gradient-x relative rounded-full bg-gradient-to-br from-orange-500 via-amber-500 to-orange-600 p-1.5 shadow-2xl shadow-orange-500/30">
+        {/* Enlarged Circular Profile Portrait with Blurred Background */}
+        <div className="animate-fade-up relative shrink-0">
+          <div className="relative rounded-full border border-[#D4AF70]/60 bg-[#191713] p-2 shadow-2xl shadow-black/80">
             <img
-              src={profileImg}
+              src={profileBlurredImg}
               alt="Utkarsha Ramchandra Ghanvat portrait"
-              className="relative h-56 w-56 rounded-full border-4 border-white object-cover object-top sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+              className="h-60 w-60 rounded-full border border-[#393126] object-cover object-top sm:h-72 sm:w-72 lg:h-96 lg:w-96"
             />
-            <span className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-white/40" />
           </div>
 
-          <span className="animate-float-slow absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-orange-500/35">
+          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D4AF70]/50 bg-[#191713] px-4 py-1.5 text-xs font-semibold text-[#E8C98A] shadow-lg shadow-black/60">
             IT Undergraduate • GCE Karad
           </span>
         </div>
       </div>
+
+      {/* Scroll Down Cue */}
+      <a
+        href="#about"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate('about');
+        }}
+        aria-label="Scroll to About section"
+        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full border border-[#393126] bg-[#191713] p-2 text-[#D4AF70] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A] sm:inline-flex"
+      >
+        <ChevronDown className="h-5 w-5" />
+      </a>
     </section>
   );
 }

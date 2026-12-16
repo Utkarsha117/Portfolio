@@ -4,17 +4,17 @@ export default function SlideHeader({ badge, title, subtitle }) {
   const lastWord = words[words.length - 1] || '';
 
   return (
-    <div className="mb-10 text-center sm:mb-12">
-      <span className="mb-3 inline-block font-mono text-xs font-semibold uppercase tracking-[0.25em] text-orange-600 sm:text-sm">
+    <div className="mb-12 text-center sm:mb-16">
+      <span className="mb-3 inline-block font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[#D4AF70] sm:text-sm">
         {badge}
       </span>
-      <h2 className="section-heading font-display text-slate-900">
+      <h2 className="section-heading font-display text-[#F5F1E8]">
         {leading && <span>{leading} </span>}
-        <span className="text-gradient">{lastWord}</span>
+        <span className="text-gold-gradient">{lastWord}</span>
       </h2>
-      <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-400" />
+      <div className="mx-auto mt-4 h-[2px] w-20 rounded-full bg-gradient-to-r from-transparent via-[#D4AF70] to-transparent" />
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#B8B4AD] sm:text-base">
           {subtitle}
         </p>
       )}

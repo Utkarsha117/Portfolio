@@ -2,7 +2,7 @@ export const personalInfo = {
   name: 'Utkarsha Ramchandra Ghanvat',
   shortName: 'Utkarsha Ghanvat',
   initials: 'UG',
-  heroHeading: "Hi, I'm Utkarsha.",
+  heroHeading: "Hi, I'm Utkarsha Ramchandra Ghanvat",
   role: 'Information Technology Undergraduate | Aspiring Software Developer',
   location: 'Satara, Maharashtra, India',
   email: 'utkarshaghanwat9@gmail.com',
@@ -169,6 +169,39 @@ export const educationData = [
   },
 ];
 
+export const certificateCardsData = [
+  {
+    id: 'hackerrank-frontend-react',
+    title: 'Frontend Developer (React)',
+    issuer: 'HackerRank',
+    date: '04 Nov, 2026',
+    credentialId: '410259B92442',
+    previewImage: '/certificates/hackerrank-frontend-react.png',
+    downloadUrl: '/certificates/hackerrank-frontend-react.pdf',
+    downloadName: 'Utkarsha_HackerRank_Frontend_React.pdf',
+  },
+  {
+    id: 'hackerrank-python-basic',
+    title: 'Python (Basic)',
+    issuer: 'HackerRank',
+    date: '03 Nov, 2026',
+    credentialId: '4D53A3BF5A85',
+    previewImage: '/certificates/hackerrank-python-basic.png',
+    downloadUrl: '/certificates/hackerrank-python-basic.pdf',
+    downloadName: 'Utkarsha_HackerRank_Python_Basic.pdf',
+  },
+  {
+    id: 'outskill-genai-mastermind',
+    title: 'Generative AI Mastermind',
+    issuer: 'Outskill (Vaibhav Sisinty)',
+    date: '14-Hour AI Workshop',
+    credentialId: null,
+    previewImage: '/certificates/outskill-genai.jpg',
+    downloadUrl: '/certificates/outskill-genai.jpg',
+    downloadName: 'Utkarsha_Outskill_GenAI_Certificate.jpg',
+  },
+];
+
 export const certificationsData = [
   'Frontend Developer Certificate – HackerRank',
   'Python – HackerRank',
@@ -196,7 +229,7 @@ export const contactData = {
     "I'm always interested in connecting with people, exploring opportunities, and working on meaningful technology projects.",
 };
 
-export const slidesMeta = [
+export const navSections = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
