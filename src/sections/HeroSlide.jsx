@@ -53,10 +53,10 @@ export default function HeroSlide({ onGoToSlide }) {
             </span>
           </div>
 
-          <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl">
+          <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-5xl xl:text-6xl">
             Hi, I&apos;m{' '}
             <span className="text-gradient animate-gradient-x">
-              {personalInfo.shortName}
+              {personalInfo.name}
             </span>
           </h1>
 

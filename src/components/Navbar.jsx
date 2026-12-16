@@ -28,9 +28,9 @@ export default function Navbar({
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 font-display text-sm font-extrabold text-white shadow-sm shadow-orange-500/25 transition-transform duration-200 group-hover:scale-105">
             {personalInfo.initials}
           </span>
-          <div className="hidden sm:block">
-            <p className="font-display text-sm font-bold leading-tight text-slate-900">
-              {personalInfo.shortName}
+          <div className="hidden sm:block lg:hidden xl:block">
+            <p className="font-display text-xs font-bold leading-tight text-slate-900 sm:text-sm">
+              {personalInfo.name}
             </p>
             <p className="text-[11px] font-medium text-orange-600">
               IT Undergraduate
