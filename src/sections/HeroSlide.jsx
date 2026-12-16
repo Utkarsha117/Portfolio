@@ -1,5 +1,5 @@
 import { ArrowRight, Code2, Download, Github, Linkedin, Terminal } from 'lucide-react';
-import profileCutoutImg from '../assets/profile-cutout.png';
+import profileStudioImg from '../assets/profile-studio.jpg';
 import { personalInfo } from '../data/portfolioData';
 
 const iconMap = {
@@ -13,104 +13,85 @@ export default function HeroSlide({ onNavigate }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-gradient-to-br from-[#090E18] via-[#101827] to-[#172235]"
+      className="relative flex min-h-[calc(100vh-3.75rem)] items-center overflow-hidden bg-gradient-to-br from-[#0B121E] via-[#101827] to-[#172235] py-10 sm:py-14 lg:py-0"
       aria-label="Home"
     >
-      {/* Sweeping Midnight Slate Curved Wave Background + Cool Steel-Blue Spotlight */}
-      <div aria-hidden="true" className="intro-waves pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Soft radial studio light behind the portrait */}
-        <div className="animate-wave-drift absolute top-1/2 right-[8%] h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[#718BAF]/20 blur-[110px]" />
-        <div className="absolute top-[18%] right-[22%] h-72 w-72 rounded-full bg-[#A7BCE0]/12 blur-[90px]" />
+      {/* Restrained Midnight Slate curved backdrop & subtle steel-blue studio depth */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Soft radial slate-blue glow positioned behind the right-side portrait */}
+        <div className="animate-ambient-drift absolute top-1/2 right-[8%] h-[32rem] w-[32rem] -translate-y-1/2 rounded-full bg-[#718BAF]/16 blur-[110px]" />
 
-        {/* Layered Architectural Curved Waves SVG */}
+        {/* Subtle wide curved background silhouettes (restrained, soft opacity) */}
         <svg
-          viewBox="0 0 1440 820"
+          viewBox="0 0 1440 800"
           preserveAspectRatio="xMidYMid slice"
-          className="animate-wave-drift h-full w-full"
+          className="animate-ambient-drift h-full w-full"
           fill="none"
         >
           <defs>
-            <linearGradient id="waveFill1" x1="0.2" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#1C2A40" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#0D1422" stopOpacity="0.05" />
+            <linearGradient id="softWaveA" x1="0.2" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1C2A40" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#101827" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="waveFill2" x1="0.3" y1="0.1" x2="1" y2="0.9">
-              <stop offset="0%" stopColor="#263956" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#101827" stopOpacity="0.08" />
-            </linearGradient>
-            <linearGradient id="arcStroke" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#A7BCE0" stopOpacity="0.05" />
-              <stop offset="45%" stopColor="#A7BCE0" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#718BAF" stopOpacity="0.06" />
+            <linearGradient id="softWaveB" x1="0.3" y1="0.1" x2="1" y2="0.9">
+              <stop offset="0%" stopColor="#243550" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#101827" stopOpacity="0" />
             </linearGradient>
           </defs>
 
-          {/* Sweeping translucent wave layer 1 */}
           <path
-            d="M420 820 C560 540, 760 320, 1440 110 L1440 820 Z"
-            fill="url(#waveFill1)"
-          />
-
-          {/* Sweeping translucent wave layer 2 */}
-          <path
-            d="M640 820 C760 510, 940 310, 1440 240 L1440 820 Z"
-            fill="url(#waveFill2)"
-          />
-
-          {/* Subtle luminous hairline curves framing the portrait */}
-          <path
-            className="animate-arc-pulse"
-            d="M1180 -40 C860 190, 740 480, 920 860"
-            stroke="url(#arcStroke)"
-            strokeWidth="1.25"
+            d="M480 800 C640 500, 880 300, 1440 160 L1440 800 Z"
+            fill="url(#softWaveA)"
           />
           <path
-            d="M1320 40 C980 260, 860 520, 1010 860"
-            stroke="#718BAF"
-            strokeOpacity="0.22"
-            strokeWidth="1"
+            d="M700 800 C830 520, 1020 350, 1440 270 L1440 800 Z"
+            fill="url(#softWaveB)"
           />
           <path
-            d="M520 840 C720 460, 980 230, 1460 120"
+            d="M1150 -20 C880 210, 790 470, 930 820"
             stroke="#A7BCE0"
             strokeOpacity="0.14"
             strokeWidth="1"
           />
         </svg>
 
-        {/* Bottom seamless vignette into #101827 */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#101827] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#101827] to-transparent" />
       </div>
 
-      {/* Main Seamless Two-Column Content */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 pt-10 pb-6 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-0">
-        {/* Left Column: Staggered Editorial Intro */}
-        <div className="lg:col-span-7 lg:py-16">
-          <p className="intro-step-1 text-[11px] font-medium uppercase tracking-[0.26em] text-[#B8C2D1]">
+      {/* Balanced Two-Column Composition */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left Side: Concise, Well-Proportioned Intro */}
+        <div className="lg:col-span-6 lg:py-12">
+          <p className="intro-step-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A7BCE0]">
             Hello, I&apos;m
           </p>
 
-          <h1 className="intro-step-2 mt-4 font-heading text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
+          <h1 className="intro-step-2 mt-3.5 font-heading text-3xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[2.85rem]">
             <span className="block text-[#F1F4F8]">Utkarsha</span>
-            <span className="mt-1 block text-[#9EB4D8]">
-              Ramchandra Ghanvat.
+            <span className="mt-1 block text-[#A7BCE0]">
+              Ramchandra Ghanvat
             </span>
           </h1>
 
-          <p className="intro-step-3 mt-5 font-heading text-base font-medium text-[#B8C2D1] sm:text-lg">
-            — {personalInfo.role}
+          <p className="intro-step-3 mt-4 font-heading text-base font-medium text-[#B8C2D1] sm:text-lg">
+            {personalInfo.role}
           </p>
 
-          <p className="intro-step-3 mt-4 max-w-xl text-sm leading-[1.8] text-[#B8C2D1]/90 sm:text-[15px]">
+          <p className="intro-step-3 mt-4 max-w-lg text-sm leading-[1.75] text-[#B8C2D1]/90 sm:text-[15px]">
             {personalInfo.heroDescription}
           </p>
 
-          {/* Two Primary Pill Buttons */}
-          <div className="intro-step-4 mt-8 flex flex-wrap items-center gap-3.5">
+          {/* Compact Professional Context Line */}
+          <p className="intro-step-3 mt-4 text-xs text-[#718BAF]">
+            B.Tech. IT · GCE Karad (CGPA 8.52) · {personalInfo.location}
+          </p>
+
+          {/* Two Simple, Refined Action Buttons */}
+          <div className="intro-step-4 mt-7 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => onNavigate('projects')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#A7BCE0] px-6 py-3 text-xs font-semibold tracking-[0.04em] text-[#101827] transition-all duration-200 hover:bg-[#F1F4F8]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#A7BCE0] px-5 py-2.5 text-xs font-semibold tracking-[0.04em] text-[#101827] transition-colors duration-200 hover:bg-[#F1F4F8]"
             >
               <span>Explore My Work</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -119,15 +100,15 @@ export default function HeroSlide({ onNavigate }) {
             <a
               href={personalInfo.resumePath}
               download="Utkarsha_Ghanvat_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-[#34435A] bg-[#101827]/70 px-6 py-3 text-xs font-medium tracking-[0.04em] text-[#F1F4F8] backdrop-blur-sm transition-all duration-200 hover:border-[#A7BCE0] hover:bg-[#1C2A40]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#34435A] bg-[#172235]/80 px-5 py-2.5 text-xs font-medium tracking-[0.04em] text-[#F1F4F8] transition-colors duration-200 hover:border-[#A7BCE0] hover:text-[#A7BCE0]"
             >
               <Download className="h-3.5 w-3.5 text-[#A7BCE0]" />
               <span>Download Resume</span>
             </a>
           </div>
 
-          {/* Subtle Social Icons */}
-          <div className="intro-step-5 mt-8 flex flex-wrap items-center gap-4">
+          {/* Minimal Social Links */}
+          <div className="intro-step-5 mt-8 flex items-center gap-4 border-t border-[#34435A]/60 pt-5">
             {personalInfo.socials.map((social) => {
               const Icon = iconMap[social.icon] || Github;
               return (
@@ -138,31 +119,36 @@ export default function HeroSlide({ onNavigate }) {
                   rel="noopener noreferrer"
                   aria-label={social.label}
                   title={social.label}
-                  className="text-[#B8C2D1] transition-colors duration-200 hover:text-[#F1F4F8]"
+                  className="text-[#B8C2D1] transition-colors duration-200 hover:text-[#A7BCE0]"
                 >
                   <Icon className="h-[18px] w-[18px]" />
                 </a>
               );
             })}
-            <span className="text-xs text-[#718BAF]">
-              · {personalInfo.location}
-            </span>
           </div>
         </div>
 
-        {/* Right Column: Actual Profile Photo Integrated Seamlessly into Curved Waves */}
-        <div className="relative flex items-end justify-center lg:col-span-5 lg:self-end">
-          <div className="intro-portrait relative w-full max-w-[23rem] sm:max-w-[26rem] lg:max-w-none">
-            <img
-              src={profileCutoutImg}
-              alt="Utkarsha Ramchandra Ghanvat portrait"
-              className="mx-auto block w-full object-contain object-bottom drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)]"
+        {/* Right Side: Softly Illuminated, Seamlessly Blended Studio Portrait */}
+        <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end">
+          <div className="intro-portrait relative w-full max-w-[26rem] sm:max-w-[29rem] lg:max-w-[33rem]">
+            {/* Soft radial slate-blue illumination directly behind the portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[28%] left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A7BCE0]/14 blur-3xl"
             />
 
-            {/* Floating Identity Pill at Bottom Right */}
-            <div className="intro-step-5 absolute right-3 bottom-5 inline-flex items-center gap-2 rounded-full border border-[#34435A] bg-[#101827]/85 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#F1F4F8] backdrop-blur-md sm:right-4 sm:bottom-6">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#A7BCE0]" />
-              <span>IT Undergraduate • GCE Karad</span>
+            <img
+              src={profileStudioImg}
+              alt="Utkarsha Ramchandra Ghanvat portrait"
+              className="portrait-soft-mask relative z-10 aspect-[4/5] w-full object-cover object-top"
+            />
+
+            {/* Bottom-right subtle caption anchored quietly in dark space */}
+            <div className="intro-step-5 relative z-20 -mt-6 flex justify-end pr-4 sm:pr-6">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-[#34435A] bg-[#101827]/85 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#B8C2D1] backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A7BCE0]" />
+                <span>IT Undergraduate · GCE Karad</span>
+              </span>
             </div>
           </div>
         </div>

@@ -35,6 +35,18 @@
   transform: translateY(-3px);
 }
 
+/* Soft edge fade for seamless photographic portrait integration (no harsh rectangle) */
+.portrait-soft-mask {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
+  mask-composite: intersect;
+}
+
 /* Custom Dark Navy Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
@@ -57,7 +69,7 @@
 @keyframes navFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-6px);
   }
   to {
     opacity: 1;
@@ -68,7 +80,7 @@
 @keyframes logoReveal {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.94);
   }
   to {
     opacity: 1;
@@ -79,7 +91,7 @@
 @keyframes heroTextReveal {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -90,85 +102,57 @@
 @keyframes portraitSlateReveal {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(1.02);
+    transform: scale(1.018);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
 }
 
-@keyframes waveReveal {
-  from {
-    opacity: 0;
-    transform: translateX(24px) scale(1.03);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-}
-
-@keyframes waveDriftSlow {
+@keyframes softAmbientDrift {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-12px, -8px, 0) scale(1.025);
-  }
-}
-
-@keyframes arcGlowPulse {
-  0%, 100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.9;
+    transform: translate3d(-10px, -6px, 0) scale(1.02);
   }
 }
 
 .intro-nav {
-  animation: navFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: navFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
 
 .intro-logo {
-  animation: logoReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: logoReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .intro-step-1 {
-  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: heroTextReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .intro-step-2 {
-  animation: heroTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 
 .intro-step-3 {
-  animation: heroTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
+  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
 }
 
 .intro-step-4 {
-  animation: heroTextReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
 }
 
 .intro-step-5 {
-  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
+  animation: heroTextReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
 }
 
 .intro-portrait {
-  animation: portraitSlateReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+  animation: portraitSlateReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 
-.intro-waves {
-  animation: waveReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-}
-
-.animate-wave-drift {
-  animation: waveDriftSlow 14s ease-in-out infinite;
-}
-
-.animate-arc-pulse {
-  animation: arcGlowPulse 9s ease-in-out infinite;
+.animate-ambient-drift {
+  animation: softAmbientDrift 14s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -183,9 +167,7 @@
   .intro-step-4,
   .intro-step-5,
   .intro-portrait,
-  .intro-waves,
-  .animate-wave-drift,
-  .animate-arc-pulse {
+  .animate-ambient-drift {
     animation: none;
   }
   .slate-card:hover {
