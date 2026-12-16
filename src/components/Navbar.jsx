@@ -11,9 +11,9 @@ export default function Navbar({ activeSection, onNavigate }) {
   };
 
   return (
-    <header className="intro-nav sticky top-0 z-50 bg-[#101827]/85 py-3.5 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: Minimal UG Monogram */}
+    <header className="intro-nav sticky top-0 z-50 border-b border-[#34435A]/30 bg-[#0B111C]/75 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        {/* Left: Clean UG Monogram */}
         <a
           href="#home"
           onClick={(e) => {
@@ -21,15 +21,15 @@ export default function Navbar({ activeSection, onNavigate }) {
             handleNavClick('home');
           }}
           aria-label="Scroll to Home"
-          className="intro-logo flex h-10 w-10 items-center justify-center rounded-lg border border-[#34435A] bg-[#172235] font-heading text-sm font-semibold tracking-wider text-[#F1F4F8] transition-colors duration-200 hover:border-[#A7BCE0] hover:text-[#A7BCE0]"
+          className="intro-logo font-heading text-lg font-semibold tracking-tight text-[#F1F4F8] transition-colors duration-200 hover:text-[#A7BCE0]"
         >
           {personalInfo.initials}
         </a>
 
-        {/* Center: Floating Minimal Navigation Capsule */}
+        {/* Center: Clean Horizontal Nav Links with Active Underline */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-lg border border-[#34435A] bg-[#172235]/90 p-1 backdrop-blur-md md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {navSections.map((section) => {
             const isActive = activeSection === section.id;
@@ -41,26 +41,32 @@ export default function Navbar({ activeSection, onNavigate }) {
                   e.preventDefault();
                   handleNavClick(section.id);
                 }}
-                className={`rounded-md px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-200 ${
+                className={`relative py-1 text-xs font-medium tracking-[0.06em] transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#1C2A40] text-[#A7BCE0] ring-1 ring-[#718BAF]/40'
-                    : 'text-[#B8C2D1] hover:bg-[#1C2A40]/60 hover:text-[#F1F4F8]'
+                    ? 'text-[#F1F4F8]'
+                    : 'text-[#B8C2D1]/80 hover:text-[#F1F4F8]'
                 }`}
               >
                 {section.label}
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-0 -bottom-0.5 left-0 h-[1.5px] rounded-full bg-[#A7BCE0] transition-transform duration-300 ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
 
-        {/* Right: Clean Outlined Resume Button + Mobile Toggle */}
+        {/* Right: Pill Outlined Resume Button + Mobile Toggle */}
         <div className="flex items-center gap-2.5">
           <a
             href={personalInfo.resumePath}
             download="Utkarsha_Ghanvat_Resume.pdf"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#718BAF] bg-[#172235]/80 px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F1F4F8] transition-all duration-200 hover:border-[#A7BCE0] hover:bg-[#A7BCE0] hover:text-[#101827]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#34435A] bg-[#101827]/80 px-4 py-1.5 text-xs font-medium text-[#F1F4F8] transition-all duration-200 hover:border-[#A7BCE0] hover:bg-[#1C2A40]"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-[#A7BCE0]" />
             <span>Resume</span>
           </a>
 
@@ -69,7 +75,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#34435A] bg-[#172235] text-[#F1F4F8] transition-colors hover:border-[#A7BCE0] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#34435A] bg-[#172235] text-[#F1F4F8] transition-colors hover:border-[#A7BCE0] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -78,8 +84,8 @@ export default function Navbar({ activeSection, onNavigate }) {
 
       {/* Responsive Mobile Navigation */}
       {mobileOpen && (
-        <div className="mx-4 mt-3 rounded-lg border border-[#34435A] bg-[#172235]/95 p-3 backdrop-blur-md md:hidden">
-          <nav className="grid grid-cols-2 gap-1.5" aria-label="Mobile navigation">
+        <div className="border-t border-[#34435A]/60 bg-[#0B111C]/95 px-5 py-4 backdrop-blur-md md:hidden">
+          <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">
             {navSections.map((section) => {
               const isActive = activeSection === section.id;
               return (
@@ -90,10 +96,10 @@ export default function Navbar({ activeSection, onNavigate }) {
                     e.preventDefault();
                     handleNavClick(section.id);
                   }}
-                  className={`rounded-md px-3 py-2.5 text-center text-[11px] font-medium uppercase tracking-[0.15em] transition-colors ${
+                  className={`rounded-lg px-3.5 py-2.5 text-center text-xs font-medium tracking-[0.06em] transition-colors ${
                     isActive
                       ? 'bg-[#1C2A40] text-[#A7BCE0] ring-1 ring-[#718BAF]/40'
-                      : 'border border-[#34435A] bg-[#101827] text-[#B8C2D1] hover:text-[#F1F4F8]'
+                      : 'border border-[#34435A]/60 bg-[#101827] text-[#B8C2D1] hover:text-[#F1F4F8]'
                   }`}
                 >
                   {section.label}
