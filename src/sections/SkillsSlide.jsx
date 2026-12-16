@@ -16,33 +16,39 @@ export default function SkillsSlide() {
   return (
     <section
       id="skills"
-      className="scroll-mt-16 border-t border-[#30291F] bg-[#0B0B0B] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#0B0B0B] py-20 sm:py-28"
       aria-label="Technical Skills"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SlideHeader
-          badge="Skills"
-          title="Technical Foundations & Tooling"
-          subtitle="Core programming languages, web technologies, databases, computer science fundamentals, and areas of interest."
+          badge="02 · Technical Skills"
+          title="Foundations &"
+          highlightWord="Tooling"
+          subtitle="Core programming languages, web technologies, databases, computer science principles, and areas of interest."
         />
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((category) => {
+          {skillCategories.map((category, idx) => {
             const Icon = iconMap[category.icon] || Code2;
             return (
-              <SectionCard key={category.title} surface="secondary" className="flex flex-col">
-                <div className="flex items-center gap-3">
-                  <Icon className="h-4 w-4 shrink-0 text-[#D4AF70]" />
-                  <h3 className="font-display text-base font-medium text-[#F5F1E8]">
-                    {category.title}
-                  </h3>
+              <SectionCard key={category.title} variant="surface">
+                <div className="flex items-center justify-between border-b border-[#393126] pb-4">
+                  <div className="flex items-center gap-3">
+                    <Icon className="h-4 w-4 text-[#D4AF70]" />
+                    <h3 className="font-serif-display text-xl font-medium text-[#F5F1E8]">
+                      {category.title}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-medium text-[#B8B4AD]/70">
+                    0{idx + 1}
+                  </span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-md border border-[#30291F] bg-[#0B0B0B] px-2.5 py-1 text-xs text-[#A9A49B] transition-colors hover:border-[#D4AF70]/45 hover:text-[#F5F1E8]"
+                      className="rounded-full border border-[#393126] bg-[#0B0B0B] px-3 py-1 text-xs text-[#F5F1E8]/90 transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A]"
                     >
                       {skill}
                     </span>

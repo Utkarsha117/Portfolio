@@ -1,14 +1,17 @@
-export default function SlideHeader({ badge, title, subtitle }) {
+export default function SlideHeader({ badge, title, highlightWord, subtitle }) {
   return (
-    <div className="mb-12 max-w-2xl">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#D4AF70]">
+    <div className="mb-12 max-w-3xl">
+      <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#D4AF70]">
         {badge}
       </p>
-      <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F5F1E8] sm:text-3xl">
-        {title}
+      <h2 className="mt-2.5 font-serif-display text-3xl font-normal leading-tight tracking-[-0.01em] text-[#F5F1E8] sm:text-4xl lg:text-[2.75rem]">
+        {title}{' '}
+        {highlightWord && (
+          <span className="italic text-[#D4AF70]">{highlightWord}</span>
+        )}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-sm leading-[1.7] text-[#A9A49B] sm:text-[15px]">
+        <p className="mt-3 text-sm leading-[1.75] text-[#B8B4AD] sm:text-[15px]">
           {subtitle}
         </p>
       )}

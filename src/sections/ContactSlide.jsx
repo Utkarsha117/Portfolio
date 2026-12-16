@@ -100,23 +100,24 @@ export default function ContactSlide() {
   return (
     <section
       id="contact"
-      className="scroll-mt-16 border-t border-[#30291F] bg-[#141414] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
       aria-label="Contact"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SlideHeader
-          badge="Contact"
-          title={contactData.heading}
+          badge="07 · Get In Touch"
+          title="Let's Build Something"
+          highlightWord="Together."
           subtitle={contactData.description}
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left 5 Columns: Clean Editorial Details */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="divide-y divide-[#30291F] rounded-xl border border-[#30291F] bg-[#0B0B0B] px-6">
+          {/* Left 5 Columns: Direct Editorial Details */}
+          <div className="lg:col-span-5">
+            <div className="divide-y divide-[#393126] rounded-2xl border border-[#393126] bg-[#0B0B0B] px-6">
               <div className="flex items-center justify-between gap-3 py-5">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                     Email
                   </p>
                   <a
@@ -130,7 +131,7 @@ export default function ContactSlide() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#30291F] px-2.5 py-1.5 text-xs font-medium text-[#A9A49B] transition-colors hover:border-[#D4AF70]/60 hover:text-[#D4AF70]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#393126] px-3 py-1.5 text-[11px] font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-[#D4AF70]" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -138,7 +139,7 @@ export default function ContactSlide() {
               </div>
 
               <div className="py-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Phone
                 </p>
                 <a
@@ -150,7 +151,7 @@ export default function ContactSlide() {
               </div>
 
               <div className="py-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Location
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
@@ -159,7 +160,7 @@ export default function ContactSlide() {
               </div>
 
               <div className="py-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Languages
                 </p>
                 <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
@@ -168,10 +169,10 @@ export default function ContactSlide() {
               </div>
 
               <div className="py-5">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Profiles
                 </p>
-                <div className="mt-2.5 flex items-center gap-5">
+                <div className="mt-3 flex items-center gap-3">
                   {personalInfo.socials.map((social) => {
                     const Icon = iconMap[social.icon] || Github;
                     return (
@@ -182,9 +183,9 @@ export default function ContactSlide() {
                         rel="noopener noreferrer"
                         aria-label={social.label}
                         title={social.label}
-                        className="text-[#A9A49B] transition-colors hover:text-[#D4AF70]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#393126] bg-[#141414] text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
                       >
-                        <Icon className="h-[18px] w-[18px]" />
+                        <Icon className="h-3.5 w-3.5" />
                       </a>
                     );
                   })}
@@ -194,12 +195,12 @@ export default function ContactSlide() {
           </div>
 
           {/* Right 7 Columns: Web3Forms Form */}
-          <SectionCard surface="primary" hoverable={false} className="lg:col-span-7">
-            <h3 className="font-display text-lg font-medium text-[#F5F1E8]">
+          <SectionCard variant="dark" hoverable={false} className="lg:col-span-7 sm:p-8">
+            <h3 className="font-serif-display text-2xl font-normal text-[#F5F1E8]">
               Send a Message
             </h3>
-            <p className="mt-1 text-xs text-[#A9A49B]">
-              Reach out directly regarding internships, software engineering roles, or collaborations.
+            <p className="mt-1 text-xs text-[#B8B4AD]">
+              Reach out regarding internships, software engineering roles, or collaborations.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -218,7 +219,7 @@ export default function ContactSlide() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
+                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                   >
                     Your Name
                   </label>
@@ -230,14 +231,14 @@ export default function ContactSlide() {
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Enter your name"
-                    className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
+                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
+                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                   >
                     Your Email
                   </label>
@@ -249,7 +250,7 @@ export default function ContactSlide() {
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
+                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
               </div>
@@ -257,7 +258,7 @@ export default function ContactSlide() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
+                  className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                 >
                   Subject
                 </label>
@@ -269,14 +270,14 @@ export default function ContactSlide() {
                   value={formState.subject}
                   onChange={handleChange}
                   placeholder="Internship / Software Role / Collaboration"
-                  className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
+                  className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
+                  className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                 >
                   Message
                 </label>
@@ -288,14 +289,14 @@ export default function ContactSlide() {
                   value={formState.message}
                   onChange={handleChange}
                   placeholder="Write your message here..."
-                  className="w-full resize-none rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
+                  className="w-full resize-none rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                 />
               </div>
 
               {submitState.status === 'success' && (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"
+                  className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{submitState.message}</span>
@@ -305,7 +306,7 @@ export default function ContactSlide() {
               {submitState.status === 'error' && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+                  className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-300"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                   <span>
@@ -323,16 +324,16 @@ export default function ContactSlide() {
               <button
                 type="submit"
                 disabled={submitState.status === 'submitting'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D4AF70] px-6 py-2.5 text-sm font-medium text-[#0B0B0B] transition-colors hover:bg-[#E2C28A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4AF70] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B0B0B] transition-colors hover:bg-[#E8C98A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {submitState.status === 'submitting' ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     <span>Sending...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-3.5 w-3.5" />
                     <span>Send Message</span>
                   </>
                 )}

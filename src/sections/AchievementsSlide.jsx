@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Eye, X } from 'lucide-react';
+import { Award, Download, Eye, Trophy, X } from 'lucide-react';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import {
@@ -28,71 +28,72 @@ export default function AchievementsSlide() {
   return (
     <section
       id="achievements"
-      className="scroll-mt-16 border-t border-[#30291F] bg-[#0B0B0B] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#0B0B0B] py-20 sm:py-24"
       aria-label="Certifications and Achievements"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SlideHeader
-          badge="Credentials & Leadership"
-          title="Certifications & Achievements"
-          subtitle="Verified certificates, coding competitions, campus leadership, and community involvement."
+          badge="06 · Journey — Credentials & Honors"
+          title="Certifications &"
+          highlightWord="Achievements"
+          subtitle="Verified credentials, competitive coding participation, campus leadership, and co-curricular honors."
         />
 
-        {/* Certificate Cards */}
+        {/* Certificate Cards Showcase */}
         <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {certificateCardsData.map((cert) => (
             <SectionCard
               key={cert.id}
-              surface="secondary"
+              variant="surface"
               className="flex flex-col overflow-hidden p-0 sm:p-0"
             >
               <button
                 type="button"
                 onClick={() => setPreviewCert(cert)}
-                className="group relative block w-full overflow-hidden border-b border-[#30291F] bg-[#0B0B0B]"
+                className="group relative block w-full overflow-hidden border-b border-[#393126] bg-[#0B0B0B]"
                 aria-label={`Preview ${cert.title} certificate`}
               >
                 <img
                   src={cert.previewImage}
                   alt={`${cert.title} certificate by ${cert.issuer}`}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute inset-0 flex items-center justify-center bg-[#0B0B0B]/55 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D4AF70]/60 bg-[#0B0B0B] px-3 py-1.5 text-xs font-medium text-[#F5F1E8]">
+                <span className="absolute inset-0 flex items-center justify-center bg-[#0B0B0B]/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF70]/60 bg-[#0B0B0B]/90 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#E8C98A]">
                     <Eye className="h-3.5 w-3.5 text-[#D4AF70]" />
                     <span>Preview</span>
                   </span>
                 </span>
               </button>
 
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <p className="text-xs font-medium text-[#D4AF70]">
-                  {cert.issuer} <span className="text-[#A9A49B]">· {cert.date}</span>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#D4AF70]">
+                  {cert.issuer} <span className="text-[#B8B4AD]">· {cert.date}</span>
                 </p>
 
-                <h3 className="mt-2 font-display text-base font-medium text-[#F5F1E8]">
+                <h3 className="mt-2 font-serif-display text-xl font-medium text-[#F5F1E8]">
                   {cert.title}
                 </h3>
 
                 {cert.credentialId && (
-                  <p className="mt-1 text-xs text-[#A9A49B]">
-                    Credential ID: {cert.credentialId}
+                  <p className="mt-1 text-xs text-[#B8B4AD]">
+                    ID: {cert.credentialId}
                   </p>
                 )}
 
-                <div className="mt-auto flex items-center gap-3 pt-5">
+                <div className="mt-auto flex items-center gap-2.5 pt-5">
                   <button
                     type="button"
                     onClick={() => setPreviewCert(cert)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#30291F] bg-[#0B0B0B] px-3 py-2 text-xs font-medium text-[#F5F1E8] transition-colors hover:border-[#D4AF70]/60 hover:text-[#D4AF70]"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#393126] bg-[#0B0B0B] px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#F5F1E8] transition-colors hover:border-[#D4AF70]"
                   >
-                    <Eye className="h-3.5 w-3.5" />
+                    <Eye className="h-3.5 w-3.5 text-[#D4AF70]" />
                     <span>View</span>
                   </button>
                   <a
                     href={cert.downloadUrl}
                     download={cert.downloadName}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#D4AF70]/60 px-3 py-2 text-xs font-medium text-[#D4AF70] transition-colors hover:bg-[#D4AF70] hover:text-[#0B0B0B]"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#D4AF70] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B0B0B] transition-colors hover:bg-[#E8C98A]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download</span>
@@ -103,36 +104,42 @@ export default function AchievementsSlide() {
           ))}
         </div>
 
-        {/* Two Editorial Lists */}
+        {/* Refined Lists */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <SectionCard surface="secondary">
-            <h3 className="border-b border-[#30291F] pb-3 font-display text-lg font-medium text-[#F5F1E8]">
-              Certifications &amp; Activities
-            </h3>
+          <SectionCard variant="surface">
+            <div className="flex items-center gap-3 border-b border-[#393126] pb-4">
+              <Award className="h-4 w-4 text-[#D4AF70]" />
+              <h3 className="font-serif-display text-2xl font-normal text-[#F5F1E8]">
+                Certifications &amp; Activities
+              </h3>
+            </div>
             <ul className="mt-5 space-y-3">
               {certificationsData.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm leading-[1.65] text-[#A9A49B]"
+                  className="flex items-start gap-3 text-sm leading-[1.7] text-[#B8B4AD]"
                 >
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D4AF70]" />
+                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#D4AF70]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </SectionCard>
 
-          <SectionCard surface="secondary">
-            <h3 className="border-b border-[#30291F] pb-3 font-display text-lg font-medium text-[#F5F1E8]">
-              Achievements &amp; Leadership
-            </h3>
+          <SectionCard variant="surface">
+            <div className="flex items-center gap-3 border-b border-[#393126] pb-4">
+              <Trophy className="h-4 w-4 text-[#D4AF70]" />
+              <h3 className="font-serif-display text-2xl font-normal text-[#F5F1E8]">
+                Leadership &amp; Achievements
+              </h3>
+            </div>
             <ul className="mt-5 space-y-3">
               {achievementsData.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm leading-[1.65] text-[#A9A49B]"
+                  className="flex items-start gap-3 text-sm leading-[1.7] text-[#B8B4AD]"
                 >
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#D4AF70]" />
+                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[#D4AF70]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -141,25 +148,25 @@ export default function AchievementsSlide() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Certificate Lightbox Modal */}
       {previewCert && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`${previewCert.title} preview`}
           onClick={() => setPreviewCert(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0B0B]/90 p-4 backdrop-blur-sm sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0B0B]/90 p-4 backdrop-blur-md sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-xl border border-[#30291F] bg-[#141414]"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-[#393126] bg-[#141414]"
           >
-            <div className="flex items-center justify-between border-b border-[#30291F] px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[#393126] px-6 py-4">
               <div>
-                <p className="font-display text-sm font-medium text-[#F5F1E8] sm:text-base">
+                <p className="font-serif-display text-xl font-medium text-[#F5F1E8]">
                   {previewCert.title}
                 </p>
-                <p className="text-xs text-[#A9A49B]">
+                <p className="text-xs text-[#D4AF70]">
                   {previewCert.issuer} · {previewCert.date}
                 </p>
               </div>
@@ -167,7 +174,7 @@ export default function AchievementsSlide() {
                 <a
                   href={previewCert.downloadUrl}
                   download={previewCert.downloadName}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[#D4AF70]/60 px-3 py-1.5 text-xs font-medium text-[#D4AF70] transition-colors hover:bg-[#D4AF70] hover:text-[#0B0B0B]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#D4AF70] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B0B0B] hover:bg-[#E8C98A]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download</span>
@@ -176,7 +183,7 @@ export default function AchievementsSlide() {
                   type="button"
                   onClick={() => setPreviewCert(null)}
                   aria-label="Close preview"
-                  className="rounded-md border border-[#30291F] p-1.5 text-[#A9A49B] transition-colors hover:border-[#D4AF70]/60 hover:text-[#F5F1E8]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#393126] bg-[#0B0B0B] text-[#B8B4AD] hover:border-[#D4AF70] hover:text-[#F5F1E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -187,7 +194,7 @@ export default function AchievementsSlide() {
               <img
                 src={previewCert.previewImage}
                 alt={previewCert.title}
-                className="mx-auto max-h-[68vh] w-auto rounded object-contain"
+                className="mx-auto max-h-[68vh] w-auto rounded-lg object-contain"
               />
             </div>
           </div>

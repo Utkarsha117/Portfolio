@@ -57,9 +57,11 @@ export default function App() {
         <AboutSlide />
         <SkillsSlide />
         <ProjectsSlide />
-        <ExperienceSlide />
-        <EducationSlide />
-        <AchievementsSlide />
+        <div id="journey" className="scroll-mt-20">
+          <ExperienceSlide />
+          <EducationSlide />
+          <AchievementsSlide />
+        </div>
         <ContactSlide />
       </main>
 

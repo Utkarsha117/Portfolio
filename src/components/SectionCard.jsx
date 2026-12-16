@@ -1,14 +1,14 @@
 export default function SectionCard({
   children,
   className = '',
-  surface = 'secondary',
+  variant = 'surface',
   hoverable = true,
 }) {
-  const baseClass = surface === 'primary' ? 'editorial-card-alt' : 'editorial-card';
+  const surfaceClass = variant === 'dark' ? 'editorial-card-dark' : 'editorial-card';
   const hoverReset = hoverable ? '' : 'hover:!transform-none';
 
   return (
-    <div className={`rounded-xl p-6 sm:p-7 ${baseClass} ${hoverReset} ${className}`}>
+    <div className={`rounded-2xl p-6 sm:p-7 ${surfaceClass} ${hoverReset} ${className}`}>
       {children}
     </div>
   );

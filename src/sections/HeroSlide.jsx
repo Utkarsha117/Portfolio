@@ -1,4 +1,4 @@
-import { ArrowRight, Code2, Github, Linkedin, Terminal } from 'lucide-react';
+import { ArrowUpRight, Code2, Download, Github, Linkedin, Terminal } from 'lucide-react';
 import profileBlurredImg from '../assets/profile-blurred.jpg';
 import { personalInfo } from '../data/portfolioData';
 
@@ -13,83 +13,137 @@ export default function HeroSlide({ onNavigate }) {
   return (
     <section
       id="home"
-      className="bg-[#0B0B0B] py-16 sm:py-24 lg:py-28"
+      className="bg-[#0B0B0B] pt-2 pb-16 sm:pt-4 sm:pb-24"
       aria-label="Home"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        {/* Left Column: Editorial Intro */}
-        <div className="animate-fade-in lg:col-span-7">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#D4AF70]">
-            HELLO, I&apos;M UTKARSHA
-          </p>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative grid min-h-[calc(100vh-7.5rem)] grid-cols-1 overflow-hidden rounded-3xl border border-[#393126] bg-[#100F0D] lg:grid-cols-12">
+          {/* Subtle atmospheric editorial glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#D4AF70]/[0.05] blur-3xl"
+          />
 
-          <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.18] tracking-[-0.02em] text-[#F5F1E8] sm:text-4xl lg:text-[2.75rem]">
-            Building ideas into{' '}
-            <span className="text-[#D4AF70]">practical digital</span> solutions.
-          </h1>
+          {/* Left Column: Editorial Magazine Typography */}
+          <div className="animate-editorial relative z-10 flex flex-col justify-between gap-10 p-7 sm:p-10 lg:col-span-6 lg:p-12 xl:p-14">
+            {/* Top Metadata Stack */}
+            <div className="space-y-6">
+              <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#D4AF70]">
+                HELLO, I&apos;M
+              </p>
 
-          <p className="mt-5 text-sm font-medium text-[#F5F1E8]/90 sm:text-base">
-            {personalInfo.name}{' '}
-            <span className="mx-1.5 text-[#30291F]">·</span>{' '}
-            <span className="text-[#A9A49B]">{personalInfo.role}</span>
-          </p>
+              <div className="grid grid-cols-1 gap-4 border-l border-[#393126] pl-4 sm:grid-cols-2 lg:grid-cols-1">
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]/80">
+                    Currently
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
+                    B.Tech. Information Technology
+                  </p>
+                  <p className="text-xs text-[#B8B4AD]">
+                    Government College of Engineering, Karad
+                  </p>
+                </div>
 
-          <p className="mt-4 max-w-xl text-sm leading-[1.75] text-[#A9A49B] sm:text-[15px]">
-            {personalInfo.heroDescription}
-          </p>
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]/80">
+                    Internship
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
+                    AI Intern
+                  </p>
+                  <p className="text-xs text-[#B8B4AD]">Novitech R&amp;D Pvt. Ltd.</p>
+                </div>
+              </div>
+            </div>
 
-          {/* Two Primary Actions Only */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => onNavigate('projects')}
-              className="inline-flex items-center gap-2 rounded-md bg-[#D4AF70] px-5 py-2.5 text-sm font-medium text-[#0B0B0B] transition-colors duration-200 hover:bg-[#E2C28A]"
-            >
-              <span>Explore My Work</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            {/* Bottom Hero Display Block */}
+            <div>
+              <h1 className="font-serif-display text-4xl font-normal leading-[1.03] tracking-[-0.015em] text-[#F5F1E8] sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]">
+                Utkarsha Ramchandra{' '}
+                <span className="text-[#D4AF70]">Ghanvat.</span>
+              </h1>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center rounded-md border border-[#30291F] bg-[#141414] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] transition-colors duration-200 hover:border-[#D4AF70]/60 hover:text-[#D4AF70]"
-            >
-              Contact Me
-            </button>
-          </div>
+              <p className="mt-3 font-serif-display text-xl font-normal text-[#E8C98A] sm:text-2xl">
+                {personalInfo.role}
+              </p>
 
-          {/* Minimal Social Icon Links Underneath */}
-          <div className="mt-8 flex items-center gap-5 border-t border-[#30291F]/80 pt-6">
-            {personalInfo.socials.map((social) => {
-              const Icon = iconMap[social.icon] || Github;
-              return (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  title={social.label}
-                  className="text-[#A9A49B] transition-colors duration-200 hover:text-[#D4AF70]"
+              <p className="mt-4 max-w-lg text-sm leading-[1.75] text-[#B8B4AD]">
+                {personalInfo.heroDescription}
+              </p>
+
+              {/* Two Primary Buttons + Subtle Icon Links */}
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('projects')}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#D4AF70] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B0B0B] transition-colors duration-200 hover:bg-[#E8C98A]"
                 >
-                  <Icon className="h-[18px] w-[18px]" />
-                </a>
-              );
-            })}
-            <span className="text-xs text-[#A9A49B]/75">
-              {personalInfo.location}
-            </span>
-          </div>
-        </div>
+                  <span>Explore My Work</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
 
-        {/* Right Column: Refined Softly Rounded Rectangular Portrait */}
-        <div className="animate-fade-in flex justify-start lg:col-span-5 lg:justify-end">
-          <div className="w-64 overflow-hidden rounded-xl border border-[#D4AF70]/35 bg-[#141414] p-1.5 sm:w-72 lg:w-[19.5rem]">
+                <a
+                  href={personalInfo.resumePath}
+                  download="Utkarsha_Ghanvat_Resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#141414] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F1E8] transition-colors duration-200 hover:border-[#D4AF70]/70 hover:text-[#E8C98A]"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#D4AF70]" />
+                  <span>Download Resume</span>
+                </a>
+              </div>
+
+              <div className="mt-6 flex items-center gap-4">
+                {personalInfo.socials.map((social) => {
+                  const Icon = iconMap[social.icon] || Github;
+                  return (
+                    <a
+                      key={social.label}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#393126] bg-[#141414]/80 text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                    </a>
+                  );
+                })}
+                <span className="text-xs text-[#B8B4AD]/80">
+                  {personalInfo.location}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Integrated Editorial Portrait */}
+          <div className="animate-portrait relative min-h-[380px] overflow-hidden sm:min-h-[460px] lg:col-span-6 lg:min-h-full">
             <img
               src={profileBlurredImg}
               alt="Utkarsha Ramchandra Ghanvat portrait"
-              className="aspect-[4/5] w-full rounded-lg object-cover object-top"
+              className="h-full w-full object-cover object-top"
             />
+
+            {/* Soft dark gradients for seamless edge integration */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100F0D] via-[#100F0D]/20 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 hidden w-28 bg-gradient-to-r from-[#100F0D] via-[#100F0D]/40 to-transparent lg:block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#100F0D]/40 to-transparent"
+            />
+
+            {/* Top-Right Subtle Editorial Badge */}
+            <div className="absolute top-5 right-5 inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#0B0B0B]/75 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.15em] text-[#F5F1E8] backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF70]" />
+              <span>IT Undergraduate • GCE Karad</span>
+            </div>
           </div>
         </div>
       </div>
