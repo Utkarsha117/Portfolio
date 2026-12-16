@@ -1,81 +1,48 @@
-import { Code2, Compass, Cpu, Sparkles, Target, User } from 'lucide-react';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
-import { aboutData } from '../data/portfolioData';
-
-const cardThemes = [
-  {
-    icon: User,
-    title: 'Who I Am',
-    text: aboutData.summary,
-  },
-  {
-    icon: Target,
-    title: 'Problem Solving & Development',
-    text: 'Solved 250+ coding problems across practice platforms and built practical web applications using C++, Python, data structures, databases, and frontend development.',
-  },
-  {
-    icon: Compass,
-    title: 'Interests & Exploration',
-    text: 'Exploring software development, machine learning, and AIoT systems while growing through teamwork, leadership, and collaborative engineering.',
-  },
-];
-
-const statIcons = [Code2, Sparkles, Cpu, Target];
+import { aboutData, personalInfo } from '../data/portfolioData';
 
 export default function AboutSlide() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-t border-[#393126]/60 bg-[#141414] py-20 sm:py-28"
+      className="scroll-mt-16 border-t border-[#30291F] bg-[#141414] py-20 sm:py-28"
       aria-label="About Me"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SlideHeader
-          badge="Get to know me"
-          title="About Me"
-          subtitle="Information Technology undergraduate focused on turning computer science fundamentals into practical software and machine learning solutions."
+          badge="About"
+          title="Background & Engineering Focus"
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {cardThemes.map((card) => {
-            const Icon = card.icon;
-            return (
-              <SectionCard key={card.title}>
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mb-3 font-display text-lg font-bold text-[#F5F1E8]">
-                  {card.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#B8B4AD]">{card.text}</p>
-              </SectionCard>
-            );
-          })}
-        </div>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Editorial Summary */}
+          <div className="lg:col-span-5">
+            <p className="text-base leading-[1.8] text-[#F5F1E8]/95">
+              {aboutData.summary}
+            </p>
+            <div className="mt-6 border-t border-[#30291F] pt-5 text-xs leading-relaxed text-[#A9A49B]">
+              <p>Government College of Engineering, Karad</p>
+              <p className="mt-1">B.Tech. in Information Technology (2024–2028) · {personalInfo.location}</p>
+            </div>
+          </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {aboutData.highlights.map((item, idx) => {
-            const Icon = statIcons[idx] || Code2;
-            return (
-              <SectionCard key={item.title} className="p-5 sm:p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="rounded-full border border-[#393126] bg-[#141414] px-2.5 py-0.5 text-[11px] font-medium text-[#E8C98A]">
-                    {item.tag}
-                  </span>
-                </div>
-                <h4 className="mt-3.5 font-display text-sm font-bold text-[#F5F1E8]">
+          {/* 4 Minimal Focus Cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            {aboutData.highlights.map((item, idx) => (
+              <SectionCard key={item.title} surface="primary" className="p-5 sm:p-6">
+                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D4AF70]">
+                  0{idx + 1} · {item.tag}
+                </span>
+                <h3 className="mt-2.5 font-display text-base font-medium text-[#F5F1E8]">
                   {item.title}
-                </h4>
-                <p className="mt-1 text-xs leading-relaxed text-[#B8B4AD]">
+                </h3>
+                <p className="mt-2 text-sm leading-[1.65] text-[#A9A49B]">
                   {item.description}
                 </p>
               </SectionCard>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

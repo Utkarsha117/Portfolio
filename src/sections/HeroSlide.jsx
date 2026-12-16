@@ -1,15 +1,4 @@
-import {
-  ChevronDown,
-  Code2,
-  Download,
-  ExternalLink,
-  FolderGit2,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Terminal,
-} from 'lucide-react';
+import { ArrowRight, Code2, Github, Linkedin, Terminal } from 'lucide-react';
 import profileBlurredImg from '../assets/profile-blurred.jpg';
 import { personalInfo } from '../data/portfolioData';
 
@@ -24,87 +13,53 @@ export default function HeroSlide({ onNavigate }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-[#0B0B0B] py-14 sm:py-20"
+      className="bg-[#0B0B0B] py-16 sm:py-24 lg:py-28"
       aria-label="Home"
     >
-      {/* Minimal architectural gold hairline grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-45"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(212, 175, 112, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 112, 0.05) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-          maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, black, transparent)',
-          WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, black, transparent)',
-        }}
-      />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col-reverse items-center justify-between gap-12 px-4 sm:px-6 lg:flex-row lg:gap-16 lg:px-8">
-        {/* Intro Column */}
-        <div className="animate-fade-up max-w-3xl text-center lg:text-left">
-          <div className="mb-6 flex justify-center lg:justify-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#191713] px-4 py-1.5 text-xs font-medium text-[#E8C98A] sm:text-sm">
-              <MapPin className="h-3.5 w-3.5 text-[#D4AF70]" />
-              <span>{personalInfo.location}</span>
-            </span>
-          </div>
-
-          <h1 className="font-display text-3xl font-extrabold leading-[1.14] tracking-tight text-[#F5F1E8] sm:text-5xl lg:text-[3.25rem] xl:text-6xl">
-            Hi, I&apos;m{' '}
-            <span className="text-gold-gradient">{personalInfo.name}</span>
-          </h1>
-
-          <p className="mt-5 font-display text-lg font-semibold text-[#D4AF70] sm:text-2xl">
-            {personalInfo.role}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        {/* Left Column: Editorial Intro */}
+        <div className="animate-fade-in lg:col-span-7">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#D4AF70]">
+            HELLO, I&apos;M UTKARSHA
           </p>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#B8B4AD] sm:text-lg lg:mx-0">
+          <h1 className="mt-4 font-display text-3xl font-semibold leading-[1.18] tracking-[-0.02em] text-[#F5F1E8] sm:text-4xl lg:text-[2.75rem]">
+            Building ideas into{' '}
+            <span className="text-[#D4AF70]">practical digital</span> solutions.
+          </h1>
+
+          <p className="mt-5 text-sm font-medium text-[#F5F1E8]/90 sm:text-base">
+            {personalInfo.name}{' '}
+            <span className="mx-1.5 text-[#30291F]">·</span>{' '}
+            <span className="text-[#A9A49B]">{personalInfo.role}</span>
+          </p>
+
+          <p className="mt-4 max-w-xl text-sm leading-[1.75] text-[#A9A49B] sm:text-[15px]">
             {personalInfo.heroDescription}
           </p>
 
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+          {/* Two Primary Actions Only */}
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => onNavigate('projects')}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF70] to-[#E8C98A] px-6 py-3 text-sm font-bold text-[#0B0B0B] transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D4AF70] px-5 py-2.5 text-sm font-medium text-[#0B0B0B] transition-colors duration-200 hover:bg-[#E2C28A]"
             >
-              <FolderGit2 className="h-4 w-4" />
-              <span>View My Projects</span>
+              <span>Explore My Work</span>
+              <ArrowRight className="h-4 w-4" />
             </button>
 
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF70]/50 bg-[#191713] px-6 py-3 text-sm font-semibold text-[#E8C98A] transition-all duration-300 hover:border-[#E8C98A] hover:-translate-y-0.5"
+              className="inline-flex items-center rounded-md border border-[#30291F] bg-[#141414] px-5 py-2.5 text-sm font-medium text-[#F5F1E8] transition-colors duration-200 hover:border-[#D4AF70]/60 hover:text-[#D4AF70]"
             >
-              <Mail className="h-4 w-4 text-[#D4AF70]" />
-              <span>Contact Me</span>
+              Contact Me
             </button>
-
-            <a
-              href={personalInfo.resumePath}
-              download="Utkarsha_Ghanvat_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#141414] px-6 py-3 text-sm font-semibold text-[#F5F1E8] transition-all duration-300 hover:border-[#D4AF70]/60 hover:text-[#E8C98A] hover:-translate-y-0.5"
-            >
-              <Download className="h-4 w-4 text-[#D4AF70]" />
-              <span>Download Resume</span>
-            </a>
-
-            <a
-              href={personalInfo.resumePath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#141414] px-5 py-3 text-sm font-semibold text-[#B8B4AD] transition-all duration-300 hover:border-[#D4AF70]/60 hover:text-[#F5F1E8] hover:-translate-y-0.5"
-            >
-              <ExternalLink className="h-4 w-4 text-[#D4AF70]" />
-              <span>View Resume</span>
-            </a>
           </div>
 
-          {/* Profile Links Row */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+          {/* Minimal Social Icon Links Underneath */}
+          <div className="mt-8 flex items-center gap-5 border-t border-[#30291F]/80 pt-6">
             {personalInfo.socials.map((social) => {
               const Icon = iconMap[social.icon] || Github;
               return (
@@ -113,44 +68,31 @@ export default function HeroSlide({ onNavigate }) {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#393126] bg-[#191713] px-3.5 py-1.5 text-xs font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A]"
+                  aria-label={social.label}
+                  title={social.label}
+                  className="text-[#A9A49B] transition-colors duration-200 hover:text-[#D4AF70]"
                 >
-                  <Icon className="h-3.5 w-3.5 text-[#D4AF70]" />
-                  <span>{social.label}</span>
+                  <Icon className="h-[18px] w-[18px]" />
                 </a>
               );
             })}
+            <span className="text-xs text-[#A9A49B]/75">
+              {personalInfo.location}
+            </span>
           </div>
         </div>
 
-        {/* Enlarged Circular Profile Portrait with Blurred Background */}
-        <div className="animate-fade-up relative shrink-0">
-          <div className="relative rounded-full border border-[#D4AF70]/60 bg-[#191713] p-2 shadow-2xl shadow-black/80">
+        {/* Right Column: Refined Softly Rounded Rectangular Portrait */}
+        <div className="animate-fade-in flex justify-start lg:col-span-5 lg:justify-end">
+          <div className="w-64 overflow-hidden rounded-xl border border-[#D4AF70]/35 bg-[#141414] p-1.5 sm:w-72 lg:w-[19.5rem]">
             <img
               src={profileBlurredImg}
               alt="Utkarsha Ramchandra Ghanvat portrait"
-              className="h-60 w-60 rounded-full border border-[#393126] object-cover object-top sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+              className="aspect-[4/5] w-full rounded-lg object-cover object-top"
             />
           </div>
-
-          <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#D4AF70]/50 bg-[#191713] px-4 py-1.5 text-xs font-semibold text-[#E8C98A] shadow-lg shadow-black/60">
-            IT Undergraduate • GCE Karad
-          </span>
         </div>
       </div>
-
-      {/* Scroll Down Cue */}
-      <a
-        href="#about"
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate('about');
-        }}
-        aria-label="Scroll to About section"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full border border-[#393126] bg-[#191713] p-2 text-[#D4AF70] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A] sm:inline-flex"
-      >
-        <ChevronDown className="h-5 w-5" />
-      </a>
     </section>
   );
 }

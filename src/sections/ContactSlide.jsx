@@ -6,12 +6,8 @@ import {
   Code2,
   Copy,
   Github,
-  Languages,
   Linkedin,
   Loader2,
-  Mail,
-  MapPin,
-  Phone,
   Send,
   Terminal,
 } from 'lucide-react';
@@ -104,128 +100,106 @@ export default function ContactSlide() {
   return (
     <section
       id="contact"
-      className="scroll-mt-16 border-t border-[#393126]/60 bg-[#141414] py-20 sm:py-28"
+      className="scroll-mt-16 border-t border-[#30291F] bg-[#141414] py-20 sm:py-28"
       aria-label="Contact"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SlideHeader
-          badge="Get in touch"
+          badge="Contact"
           title={contactData.heading}
           subtitle={contactData.description}
         />
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-5">
-          {/* Left 2 Columns: Direct Contact Details & Languages */}
-          <div className="space-y-4 lg:col-span-2">
-            <SectionCard className="flex items-center justify-between gap-3 p-5 sm:p-5">
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="flex min-w-0 items-center gap-3.5"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                  <Mail className="h-5 w-5" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#B8B4AD]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left 5 Columns: Clean Editorial Details */}
+          <div className="space-y-6 lg:col-span-5">
+            <div className="divide-y divide-[#30291F] rounded-xl border border-[#30291F] bg-[#0B0B0B] px-6">
+              <div className="flex items-center justify-between gap-3 py-5">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
                     Email
-                  </span>
-                  <span className="block truncate text-sm font-semibold text-[#F5F1E8] hover:text-[#E8C98A]">
-                    {personalInfo.email}
-                  </span>
-                </span>
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label="Copy email address"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#393126] bg-[#141414] px-2.5 py-1.5 text-xs font-semibold text-[#D4AF70] transition-colors hover:border-[#D4AF70]"
-              >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </SectionCard>
-
-            <SectionCard className="p-5 sm:p-5">
-              <a href={personalInfo.phoneHref} className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                  <Phone className="h-5 w-5" />
-                </span>
-                <span>
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#B8B4AD]">
-                    Phone
-                  </span>
-                  <span className="block text-sm font-semibold text-[#F5F1E8] hover:text-[#E8C98A]">
-                    {personalInfo.phone}
-                  </span>
-                </span>
-              </a>
-            </SectionCard>
-
-            <SectionCard className="p-5 sm:p-5">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#B8B4AD]">
-                    Location
-                  </span>
-                  <span className="block text-sm font-semibold text-[#F5F1E8]">
-                    {personalInfo.location}
-                  </span>
-                </div>
-              </div>
-            </SectionCard>
-
-            <SectionCard className="p-5 sm:p-5">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#393126] bg-[#141414] text-[#D4AF70]">
-                  <Languages className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#B8B4AD]">
-                    Languages
                   </p>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
-                    {languagesData.map((lang) => (
-                      <span
-                        key={lang}
-                        className="rounded-full border border-[#393126] bg-[#141414] px-3 py-0.5 text-xs font-medium text-[#E8C98A]"
-                      >
-                        {lang}
-                      </span>
-                    ))}
-                  </div>
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="mt-1 block truncate text-sm font-medium text-[#F5F1E8] transition-colors hover:text-[#D4AF70]"
+                  >
+                    {personalInfo.email}
+                  </a>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#30291F] px-2.5 py-1.5 text-xs font-medium text-[#A9A49B] transition-colors hover:border-[#D4AF70]/60 hover:text-[#D4AF70]"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-[#D4AF70]" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
+                </button>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#393126] pt-4">
-                {personalInfo.socials.map((social) => {
-                  const Icon = iconMap[social.icon] || Github;
-                  return (
-                    <a
-                      key={social.label}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-xl border border-[#393126] bg-[#141414] px-3 py-2 text-xs font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70]/60 hover:text-[#E8C98A]"
-                    >
-                      <Icon className="h-3.5 w-3.5 shrink-0 text-[#D4AF70]" />
-                      <span className="truncate">{social.label}</span>
-                    </a>
-                  );
-                })}
+              <div className="py-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                  Phone
+                </p>
+                <a
+                  href={personalInfo.phoneHref}
+                  className="mt-1 block text-sm font-medium text-[#F5F1E8] transition-colors hover:text-[#D4AF70]"
+                >
+                  {personalInfo.phone}
+                </a>
               </div>
-            </SectionCard>
+
+              <div className="py-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                  Location
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
+                  {personalInfo.location}
+                </p>
+              </div>
+
+              <div className="py-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                  Languages
+                </p>
+                <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
+                  {languagesData.join(' · ')}
+                </p>
+              </div>
+
+              <div className="py-5">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#A9A49B]">
+                  Profiles
+                </p>
+                <div className="mt-2.5 flex items-center gap-5">
+                  {personalInfo.socials.map((social) => {
+                    const Icon = iconMap[social.icon] || Github;
+                    return (
+                      <a
+                        key={social.label}
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        title={social.label}
+                        className="text-[#A9A49B] transition-colors hover:text-[#D4AF70]"
+                      >
+                        <Icon className="h-[18px] w-[18px]" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Right 3 Columns: Working Web3Forms Message Card */}
-          <SectionCard className="lg:col-span-3">
-            <h3 className="font-display text-xl font-bold text-[#F5F1E8]">
+          {/* Right 7 Columns: Web3Forms Form */}
+          <SectionCard surface="primary" hoverable={false} className="lg:col-span-7">
+            <h3 className="font-display text-lg font-medium text-[#F5F1E8]">
               Send a Message
             </h3>
-            <p className="mt-1 text-xs text-[#B8B4AD]">
-              Have an internship, project idea, or opportunity? Send a message directly to my inbox.
+            <p className="mt-1 text-xs text-[#A9A49B]">
+              Reach out directly regarding internships, software engineering roles, or collaborations.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -244,7 +218,7 @@ export default function ContactSlide() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold text-[#E8C98A]"
+                    className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
                   >
                     Your Name
                   </label>
@@ -256,14 +230,14 @@ export default function ContactSlide() {
                     value={formState.name}
                     onChange={handleChange}
                     placeholder="Enter your name"
-                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/50 outline-none transition focus:border-[#D4AF70] focus:ring-2 focus:ring-[#D4AF70]/20"
+                    className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-semibold text-[#E8C98A]"
+                    className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
                   >
                     Your Email
                   </label>
@@ -275,7 +249,7 @@ export default function ContactSlide() {
                     value={formState.email}
                     onChange={handleChange}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/50 outline-none transition focus:border-[#D4AF70] focus:ring-2 focus:ring-[#D4AF70]/20"
+                    className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
               </div>
@@ -283,7 +257,7 @@ export default function ContactSlide() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-xs font-semibold text-[#E8C98A]"
+                  className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
                 >
                   Subject
                 </label>
@@ -295,14 +269,14 @@ export default function ContactSlide() {
                   value={formState.subject}
                   onChange={handleChange}
                   placeholder="Internship / Software Role / Collaboration"
-                  className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/50 outline-none transition focus:border-[#D4AF70] focus:ring-2 focus:ring-[#D4AF70]/20"
+                  className="w-full rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold text-[#E8C98A]"
+                  className="mb-1.5 block text-xs font-medium text-[#A9A49B]"
                 >
                   Message
                 </label>
@@ -314,14 +288,14 @@ export default function ContactSlide() {
                   value={formState.message}
                   onChange={handleChange}
                   placeholder="Write your message here..."
-                  className="w-full resize-none rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/50 outline-none transition focus:border-[#D4AF70] focus:ring-2 focus:ring-[#D4AF70]/20"
+                  className="w-full resize-none rounded-md border border-[#30291F] bg-[#141414] px-3.5 py-2.5 text-sm text-[#F5F1E8] placeholder:text-[#A9A49B]/45 outline-none transition focus:border-[#D4AF70]"
                 />
               </div>
 
               {submitState.status === 'success' && (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-300"
+                  className="flex items-start gap-2.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{submitState.message}</span>
@@ -331,14 +305,14 @@ export default function ContactSlide() {
               {submitState.status === 'error' && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-300"
+                  className="flex items-start gap-2.5 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-300"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
                   <span>
                     {submitState.message}{' '}
                     <a
                       href={`mailto:${personalInfo.email}`}
-                      className="font-semibold underline hover:text-red-200"
+                      className="font-medium underline hover:text-red-200"
                     >
                       {personalInfo.email}
                     </a>
@@ -349,12 +323,12 @@ export default function ContactSlide() {
               <button
                 type="submit"
                 disabled={submitState.status === 'submitting'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D4AF70] to-[#E8C98A] px-7 py-3 text-sm font-bold text-[#0B0B0B] transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#D4AF70] px-6 py-2.5 text-sm font-medium text-[#0B0B0B] transition-colors hover:bg-[#E2C28A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {submitState.status === 'submitting' ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Sending Message...</span>
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
