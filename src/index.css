@@ -2,93 +2,62 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-heading: 'Manrope', 'Inter', system-ui, sans-serif;
+    --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #101827;
-    color: #F1F4F8;
-    overflow-x: hidden;
+    background-color: #0B0B0B;
+    color: #F5F1E8;
   }
 
-  body {
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3, h4, .font-heading {
-    font-family: var(--font-heading);
+  .font-serif-display {
+    font-family: var(--font-serif);
   }
 }
 
-/* Midnight Slate Card Surfaces */
-.slate-card {
-  background-color: #1C2A40;
-  border: 1px solid #34435A;
-  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+.editorial-card {
+  background-color: #141414;
+  border: 1px solid #393126;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 }
 
-.slate-card:hover {
-  border-color: #718BAF;
+.editorial-card:hover {
+  border-color: rgba(212, 175, 112, 0.55);
   transform: translateY(-3px);
 }
 
-/* Soft edge fade for seamless photographic portrait integration (no harsh rectangle) */
-.portrait-soft-mask {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, black 18%, black 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
-  mask-composite: intersect;
+.editorial-card-dark {
+  background-color: #0B0B0B;
+  border: 1px solid #393126;
+  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
 }
 
-/* Custom Dark Navy Scrollbar */
+.editorial-card-dark:hover {
+  border-color: rgba(212, 175, 112, 0.55);
+  transform: translateY(-3px);
+}
+
 ::-webkit-scrollbar {
   width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101827;
+  background: #0B0B0B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #34435A;
-  border-radius: 4px;
+  background: #393126;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #718BAF;
+  background: #D4AF70;
 }
 
-/* Staggered 1–1.4s Opening Animation Sequence */
-@keyframes navFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes logoReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes heroTextReveal {
+@keyframes editorialReveal {
   from {
     opacity: 0;
     transform: translateY(14px);
@@ -99,10 +68,10 @@
   }
 }
 
-@keyframes portraitSlateReveal {
+@keyframes imageReveal {
   from {
     opacity: 0;
-    transform: scale(1.018);
+    transform: scale(1.02);
   }
   to {
     opacity: 1;
@@ -110,67 +79,24 @@
   }
 }
 
-@keyframes softAmbientDrift {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-10px, -6px, 0) scale(1.02);
-  }
+.animate-editorial {
+  animation: editorialReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.intro-nav {
-  animation: navFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-}
-
-.intro-logo {
-  animation: logoReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-.intro-step-1 {
-  animation: heroTextReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
-
-.intro-step-2 {
-  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-}
-
-.intro-step-3 {
-  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-}
-
-.intro-step-4 {
-  animation: heroTextReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
-}
-
-.intro-step-5 {
-  animation: heroTextReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
-}
-
-.intro-portrait {
-  animation: portraitSlateReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
-}
-
-.animate-ambient-drift {
-  animation: softAmbientDrift 14s ease-in-out infinite;
+.animate-portrait {
+  animation: imageReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .intro-nav,
-  .intro-logo,
-  .intro-step-1,
-  .intro-step-2,
-  .intro-step-3,
-  .intro-step-4,
-  .intro-step-5,
-  .intro-portrait,
-  .animate-ambient-drift {
+  .animate-editorial,
+  .animate-portrait {
     animation: none;
   }
-  .slate-card:hover {
+  .editorial-card:hover,
+  .editorial-card-dark:hover {
     transform: none;
   }
 }

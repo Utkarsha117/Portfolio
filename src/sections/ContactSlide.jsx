@@ -11,7 +11,6 @@ import {
   Send,
   Terminal,
 } from 'lucide-react';
-import Reveal from '../components/Reveal';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { contactData, languagesData, personalInfo } from '../data/portfolioData';
@@ -101,31 +100,29 @@ export default function ContactSlide() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-[#34435A] bg-[#172235] py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
       aria-label="Contact"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SlideHeader
-            badge="07 · Contact"
-            title="Let's Build Something"
-            highlightWord="Together."
-            subtitle={contactData.description}
-          />
-        </Reveal>
+        <SlideHeader
+          badge="07 · Get In Touch"
+          title="Let's Build Something"
+          highlightWord="Together."
+          subtitle={contactData.description}
+        />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Direct Contact Details */}
-          <Reveal className="lg:col-span-5">
-            <div className="divide-y divide-[#34435A] rounded-xl border border-[#34435A] bg-[#1C2A40] px-6">
+          {/* Left 5 Columns: Direct Editorial Details */}
+          <div className="lg:col-span-5">
+            <div className="divide-y divide-[#393126] rounded-2xl border border-[#393126] bg-[#0B0B0B] px-6">
               <div className="flex items-center justify-between gap-3 py-5">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#718BAF]">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                     Email
                   </p>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="mt-1 block truncate text-sm font-medium text-[#F1F4F8] transition-colors hover:text-[#A7BCE0]"
+                    className="mt-1 block truncate text-sm font-medium text-[#F5F1E8] transition-colors hover:text-[#D4AF70]"
                   >
                     {personalInfo.email}
                   </a>
@@ -134,45 +131,45 @@ export default function ContactSlide() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#34435A] bg-[#172235] px-3 py-1.5 text-[11px] font-medium text-[#B8C2D1] transition-colors hover:border-[#A7BCE0] hover:text-[#F1F4F8]"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#393126] px-3 py-1.5 text-[11px] font-medium text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-[#A7BCE0]" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-[#D4AF70]" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
 
               <div className="py-5">
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#718BAF]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Phone
                 </p>
                 <a
                   href={personalInfo.phoneHref}
-                  className="mt-1 block text-sm font-medium text-[#F1F4F8] transition-colors hover:text-[#A7BCE0]"
+                  className="mt-1 block text-sm font-medium text-[#F5F1E8] transition-colors hover:text-[#D4AF70]"
                 >
                   {personalInfo.phone}
                 </a>
               </div>
 
               <div className="py-5">
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#718BAF]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Location
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#F1F4F8]">
+                <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
                   {personalInfo.location}
                 </p>
               </div>
 
               <div className="py-5">
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#718BAF]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Languages
                 </p>
-                <p className="mt-1 text-sm font-medium text-[#F1F4F8]">
+                <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
                   {languagesData.join(' · ')}
                 </p>
               </div>
 
               <div className="py-5">
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#718BAF]">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]">
                   Profiles
                 </p>
                 <div className="mt-3 flex items-center gap-3">
@@ -186,7 +183,7 @@ export default function ContactSlide() {
                         rel="noopener noreferrer"
                         aria-label={social.label}
                         title={social.label}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#34435A] bg-[#172235] text-[#B8C2D1] transition-colors hover:border-[#A7BCE0] hover:text-[#F1F4F8]"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-[#393126] bg-[#141414] text-[#B8B4AD] transition-colors hover:border-[#D4AF70] hover:text-[#E8C98A]"
                       >
                         <Icon className="h-3.5 w-3.5" />
                       </a>
@@ -195,156 +192,154 @@ export default function ContactSlide() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          {/* Working Web3Forms Contact Form */}
-          <Reveal delay={100} className="lg:col-span-7">
-            <SectionCard hoverable={false} className="sm:p-8">
-              <h3 className="font-heading text-xl font-semibold text-[#F1F4F8]">
-                Send a Message
-              </h3>
-              <p className="mt-1 text-xs text-[#B8C2D1]">
-                Reach out regarding internships, software engineering roles, or project collaborations.
-              </p>
+          {/* Right 7 Columns: Web3Forms Form */}
+          <SectionCard variant="dark" hoverable={false} className="lg:col-span-7 sm:p-8">
+            <h3 className="font-serif-display text-2xl font-normal text-[#F5F1E8]">
+              Send a Message
+            </h3>
+            <p className="mt-1 text-xs text-[#B8B4AD]">
+              Reach out regarding internships, software engineering roles, or collaborations.
+            </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <input
-                  type="text"
-                  name="botcheck"
-                  value={formState.botcheck}
-                  onChange={handleChange}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="hidden"
-                  aria-hidden="true"
-                />
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <input
+                type="text"
+                name="botcheck"
+                value={formState.botcheck}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8C2D1]"
-                    >
-                      Your Name
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formState.name}
-                      onChange={handleChange}
-                      placeholder="Enter your name"
-                      className="w-full rounded-lg border border-[#34435A] bg-[#101827] px-4 py-3 text-sm text-[#F1F4F8] placeholder:text-[#718BAF] outline-none transition focus:border-[#A7BCE0]"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8C2D1]"
-                    >
-                      Your Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formState.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      className="w-full rounded-lg border border-[#34435A] bg-[#101827] px-4 py-3 text-sm text-[#F1F4F8] placeholder:text-[#718BAF] outline-none transition focus:border-[#A7BCE0]"
-                    />
-                  </div>
-                </div>
-
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="contact-subject"
-                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8C2D1]"
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                   >
-                    Subject
+                    Your Name
                   </label>
                   <input
-                    id="contact-subject"
-                    name="subject"
+                    id="contact-name"
+                    name="name"
                     type="text"
                     required
-                    value={formState.subject}
+                    value={formState.name}
                     onChange={handleChange}
-                    placeholder="Internship / Software Role / Collaboration"
-                    className="w-full rounded-lg border border-[#34435A] bg-[#101827] px-4 py-3 text-sm text-[#F1F4F8] placeholder:text-[#718BAF] outline-none transition focus:border-[#A7BCE0]"
+                    placeholder="Enter your name"
+                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
 
                 <div>
                   <label
-                    htmlFor="contact-message"
-                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8C2D1]"
+                    htmlFor="contact-email"
+                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                   >
-                    Message
+                    Your Email
                   </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={4}
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
                     required
-                    value={formState.message}
+                    value={formState.email}
                     onChange={handleChange}
-                    placeholder="Write your message here..."
-                    className="w-full resize-none rounded-lg border border-[#34435A] bg-[#101827] px-4 py-3 text-sm text-[#F1F4F8] placeholder:text-[#718BAF] outline-none transition focus:border-[#A7BCE0]"
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
                   />
                 </div>
+              </div>
 
-                {submitState.status === 'success' && (
-                  <div
-                    role="status"
-                    className="flex items-start gap-2.5 rounded-lg border border-[#A7BCE0]/50 bg-[#101827] px-4 py-3 text-xs text-[#F1F4F8]"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#A7BCE0]" />
-                    <span>{submitState.message}</span>
-                  </div>
-                )}
-
-                {submitState.status === 'error' && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 rounded-lg border border-rose-400/40 bg-[#101827] px-4 py-3 text-xs text-rose-200"
-                  >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
-                    <span>
-                      {submitState.message}{' '}
-                      <a
-                        href={`mailto:${personalInfo.email}`}
-                        className="font-medium underline hover:text-white"
-                      >
-                        {personalInfo.email}
-                      </a>
-                    </span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={submitState.status === 'submitting'}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#A7BCE0] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#101827] transition-colors hover:bg-[#F1F4F8] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
                 >
-                  {submitState.status === 'submitting' ? (
-                    <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Send Message</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            </SectionCard>
-          </Reveal>
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  value={formState.subject}
+                  onChange={handleChange}
+                  placeholder="Internship / Software Role / Collaboration"
+                  className="w-full rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[#B8B4AD]"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  required
+                  value={formState.message}
+                  onChange={handleChange}
+                  placeholder="Write your message here..."
+                  className="w-full resize-none rounded-xl border border-[#393126] bg-[#141414] px-4 py-3 text-sm text-[#F5F1E8] placeholder:text-[#B8B4AD]/45 outline-none transition focus:border-[#D4AF70]"
+                />
+              </div>
+
+              {submitState.status === 'success' && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{submitState.message}</span>
+                </div>
+              )}
+
+              {submitState.status === 'error' && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-300"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                  <span>
+                    {submitState.message}{' '}
+                    <a
+                      href={`mailto:${personalInfo.email}`}
+                      className="font-medium underline hover:text-red-200"
+                    >
+                      {personalInfo.email}
+                    </a>
+                  </span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitState.status === 'submitting'}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4AF70] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0B0B0B] transition-colors hover:bg-[#E8C98A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                {submitState.status === 'submitting' ? (
+                  <>
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-3.5 w-3.5" />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+            </form>
+          </SectionCard>
         </div>
       </div>
     </section>
