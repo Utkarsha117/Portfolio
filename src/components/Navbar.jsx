@@ -15,7 +15,7 @@ export default function Navbar({ activeSection, onNavigate }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0B0B0B]/80 py-3.5 backdrop-blur-md">
+    <header className="intro-nav sticky top-0 z-50 bg-[#0B0B0B]/80 py-3.5 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Left: Monogram UG */}
         <a

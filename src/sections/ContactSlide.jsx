@@ -11,6 +11,7 @@ import {
   Send,
   Terminal,
 } from 'lucide-react';
+import Reveal from '../components/Reveal';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { contactData, languagesData, personalInfo } from '../data/portfolioData';
@@ -104,16 +105,18 @@ export default function ContactSlide() {
       aria-label="Contact"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SlideHeader
-          badge="07 · Get In Touch"
-          title="Let's Build Something"
-          highlightWord="Together."
-          subtitle={contactData.description}
-        />
+        <Reveal>
+          <SlideHeader
+            badge="07 · Get In Touch"
+            title="Let's Build Something"
+            highlightWord="Together."
+            subtitle={contactData.description}
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left 5 Columns: Direct Editorial Details */}
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <div className="divide-y divide-[#393126] rounded-2xl border border-[#393126] bg-[#0B0B0B] px-6">
               <div className="flex items-center justify-between gap-3 py-5">
                 <div className="min-w-0">
@@ -192,10 +195,11 @@ export default function ContactSlide() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right 7 Columns: Web3Forms Form */}
-          <SectionCard variant="dark" hoverable={false} className="lg:col-span-7 sm:p-8">
+          <Reveal delay={100} className="lg:col-span-7">
+            <SectionCard variant="dark" hoverable={false} className="sm:p-8">
             <h3 className="font-serif-display text-2xl font-normal text-[#F5F1E8]">
               Send a Message
             </h3>
@@ -340,6 +344,7 @@ export default function ContactSlide() {
               </button>
             </form>
           </SectionCard>
+          </Reveal>
         </div>
       </div>
     </section>

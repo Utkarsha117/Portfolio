@@ -11,6 +11,11 @@
     font-family: var(--font-sans);
     background-color: #0B0B0B;
     color: #F5F1E8;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   .font-serif-display {
@@ -21,23 +26,25 @@
 .editorial-card {
   background-color: #141414;
   border: 1px solid #393126;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .editorial-card:hover {
-  border-color: rgba(212, 175, 112, 0.55);
+  border-color: rgba(212, 175, 112, 0.6);
   transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .editorial-card-dark {
   background-color: #0B0B0B;
   border: 1px solid #393126;
-  transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .editorial-card-dark:hover {
-  border-color: rgba(212, 175, 112, 0.55);
+  border-color: rgba(212, 175, 112, 0.6);
   transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 ::-webkit-scrollbar {
@@ -57,10 +64,11 @@
   background: #D4AF70;
 }
 
-@keyframes editorialReveal {
+/* Professional Staggered Entrance & Subtle Editorial Motion */
+@keyframes navSlideDown {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
@@ -68,10 +76,21 @@
   }
 }
 
-@keyframes imageReveal {
+@keyframes editorialReveal {
   from {
     opacity: 0;
-    transform: scale(1.02);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes circlePortraitReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
   }
   to {
     opacity: 1;
@@ -79,20 +98,75 @@
   }
 }
 
-.animate-editorial {
-  animation: editorialReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes goldOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.animate-portrait {
-  animation: imageReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes subtleGlowBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.03);
+  }
+}
+
+.intro-nav {
+  animation: navSlideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+.intro-step-1 {
+  animation: editorialReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.intro-step-2 {
+  animation: editorialReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+
+.intro-step-3 {
+  animation: editorialReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+
+.intro-step-4 {
+  animation: editorialReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both;
+}
+
+.intro-step-5 {
+  animation: editorialReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+.intro-portrait {
+  animation: circlePortraitReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.animate-gold-orbit {
+  animation: goldOrbitSlow 36s linear infinite;
+}
+
+.animate-gold-breath {
+  animation: subtleGlowBreath 7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-editorial,
-  .animate-portrait {
+  .intro-nav,
+  .intro-step-1,
+  .intro-step-2,
+  .intro-step-3,
+  .intro-step-4,
+  .intro-step-5,
+  .intro-portrait,
+  .animate-gold-orbit,
+  .animate-gold-breath {
     animation: none;
   }
   .editorial-card:hover,

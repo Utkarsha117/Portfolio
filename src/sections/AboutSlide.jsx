@@ -1,3 +1,4 @@
+import Reveal from '../components/Reveal';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { aboutData, personalInfo } from '../data/portfolioData';
@@ -10,14 +11,16 @@ export default function AboutSlide() {
       aria-label="About Me"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SlideHeader
-          badge="01 · About Me"
-          title="Engineering Mindset &"
-          highlightWord="Focus"
-        />
+        <Reveal>
+          <SlideHeader
+            badge="01 · About Me"
+            title="Engineering Mindset &"
+            highlightWord="Focus"
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+          <Reveal delay={60} className="lg:col-span-5">
             <p className="font-serif-display text-2xl font-normal leading-snug text-[#F5F1E8] sm:text-[1.7rem]">
               {aboutData.summary}
             </p>
@@ -29,21 +32,23 @@ export default function AboutSlide() {
                 B.Tech. in Information Technology (2024–2028) · {personalInfo.location}
               </p>
             </div>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {aboutData.highlights.map((item, idx) => (
-              <SectionCard key={item.title} variant="dark">
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4AF70]">
-                  0{idx + 1} · {item.tag}
-                </p>
-                <h3 className="mt-3 font-serif-display text-xl font-medium text-[#F5F1E8]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.7] text-[#B8B4AD]">
-                  {item.description}
-                </p>
-              </SectionCard>
+              <Reveal key={item.title} delay={100 + idx * 70}>
+                <SectionCard variant="dark" className="h-full">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4AF70]">
+                    0{idx + 1} · {item.tag}
+                  </p>
+                  <h3 className="mt-3 font-serif-display text-xl font-medium text-[#F5F1E8]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.7] text-[#B8B4AD]">
+                    {item.description}
+                  </p>
+                </SectionCard>
+              </Reveal>
             ))}
           </div>
         </div>

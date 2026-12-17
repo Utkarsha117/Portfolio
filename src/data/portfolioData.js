@@ -202,6 +202,29 @@ export const certificateCardsData = [
   },
 ];
 
+export const extracurricularCertificatesData = [
+  {
+    id: 'youth-festival-satara-2nd',
+    title: 'Folk / Tribal Dance – 2nd Prize',
+    issuer: '45th Satara District Youth Festival · Shivaji University, Kolhapur',
+    date: '09 Sept, 2025',
+    venue: 'Savitribai Phule Mahila Mahavidyalaya, Satara',
+    previewImage: '/certificates/youth-festival-satara-2nd.jpg',
+    downloadUrl: '/certificates/youth-festival-satara-2nd.jpg',
+    downloadName: 'Utkarsha_District_Youth_Festival_2nd_Prize.jpg',
+  },
+  {
+    id: 'youth-festival-central',
+    title: 'Folk / Tribal Dance – Central Youth Festival',
+    issuer: '45th Central Youth Festival · Shivaji University, Kolhapur',
+    date: '18–20 Sept, 2025',
+    venue: 'Shikshan Maharshi Dr. Bapuji Salunkhe Mahavidyalaya, Miraj',
+    previewImage: '/certificates/youth-festival-central.jpg',
+    downloadUrl: '/certificates/youth-festival-central.jpg',
+    downloadName: 'Utkarsha_Central_Youth_Festival_Certificate.jpg',
+  },
+];
+
 export const certificationsData = [
   'Frontend Developer Certificate – HackerRank',
   'Python – HackerRank',
@@ -215,6 +238,7 @@ export const certificationsData = [
 export const achievementsData = [
   'Served as Class Representative for two consecutive years.',
   'Secured 2nd place in District Youth Folk Dance Competition (2025).',
+  'Participated in 45th Central Youth Festival – Folk/Tribal Dance (Shivaji University, Kolhapur, 2025).',
   'Participated in National Parade (2024–2025).',
   'Volunteered in awareness campaigns and NSS activities for one year.',
   "Contributed to Avishkar'26 campaigning activities.",
