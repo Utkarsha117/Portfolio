@@ -32,7 +32,7 @@ export default function HeroSlide({ onNavigate }) {
                 HELLO, I&apos;M
               </p>
 
-              <div className="intro-step-2 grid grid-cols-1 gap-4 border-l border-[#393126] pl-4 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="intro-step-2 grid grid-cols-1 gap-4 border-l border-[#393126] pl-4">
                 <div>
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]/80">
                     Currently
@@ -43,16 +43,6 @@ export default function HeroSlide({ onNavigate }) {
                   <p className="text-xs text-[#B8B4AD]">
                     Government College of Engineering, Karad
                   </p>
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#B8B4AD]/80">
-                    Internship
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-[#F5F1E8]">
-                    AI Intern
-                  </p>
-                  <p className="text-xs text-[#B8B4AD]">Novitech R&amp;D Pvt. Ltd.</p>
                 </div>
               </div>
             </div>
