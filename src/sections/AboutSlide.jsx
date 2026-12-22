@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal';
+import SectionBotanicalAccent from '../components/SectionBotanicalAccent';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { aboutData, personalInfo } from '../data/portfolioData';
@@ -7,10 +8,11 @@ export default function AboutSlide() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
+      className="relative isolate scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
       aria-label="About Me"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBotanicalAccent variant="about" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SlideHeader
             badge="01 · About Me"
@@ -21,7 +23,7 @@ export default function AboutSlide() {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal delay={60} className="lg:col-span-5">
-            <p className="font-serif-display text-2xl font-normal leading-snug text-[#F5F1E8] sm:text-[1.7rem]">
+            <p className="text-base leading-[1.8] text-[#F5F1E8]/95 sm:text-[17px]">
               {aboutData.summary}
             </p>
             <div className="mt-6 border-t border-[#393126] pt-5 text-xs leading-relaxed text-[#B8B4AD]">

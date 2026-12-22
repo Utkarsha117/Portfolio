@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import CinematicScrollController from './components/CinematicScrollController';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import PersistentMechanicalWorld from './components/PersistentMechanicalWorld';
 import { navSections } from './data/portfolioData';
 import AboutSlide from './sections/AboutSlide';
 import AchievementsSlide from './sections/AchievementsSlide';
@@ -13,6 +15,7 @@ import SkillsSlide from './sections/SkillsSlide';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
+  const mainRef = useRef(null);
 
   const scrollToSection = useCallback((sectionId) => {
     const el = document.getElementById(sectionId);
@@ -49,23 +52,28 @@ export default function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0B0B0B] text-[#F5F1E8]">
-      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
+    <div className="relative isolate min-h-screen bg-[#0B0B0B] text-[#F5F1E8]">
+      <PersistentMechanicalWorld />
 
-      <main className="flex-1">
-        <HeroSlide onNavigate={scrollToSection} />
-        <AboutSlide />
-        <SkillsSlide />
-        <ProjectsSlide />
-        <div id="journey" className="scroll-mt-20">
-          <ExperienceSlide />
-          <EducationSlide />
-          <AchievementsSlide />
-        </div>
-        <ContactSlide />
-      </main>
+      <div className="portfolio-page-content relative z-10 flex min-h-screen flex-col">
+        <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
-      <Footer onNavigate={scrollToSection} />
+        <main ref={mainRef} className="flex-1">
+          <CinematicScrollController rootRef={mainRef} />
+          <HeroSlide onNavigate={scrollToSection} />
+          <AboutSlide />
+          <SkillsSlide />
+          <ProjectsSlide />
+          <div id="journey" className="scroll-mt-20">
+            <ExperienceSlide />
+            <EducationSlide />
+            <AchievementsSlide />
+          </div>
+          <ContactSlide />
+        </main>
+
+        <Footer onNavigate={scrollToSection} />
+      </div>
     </div>
   );
 }

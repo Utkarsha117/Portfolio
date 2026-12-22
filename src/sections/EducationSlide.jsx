@@ -1,5 +1,6 @@
 import { GraduationCap } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SectionBotanicalAccent from '../components/SectionBotanicalAccent';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { educationData } from '../data/portfolioData';
@@ -8,10 +9,11 @@ export default function EducationSlide() {
   return (
     <section
       id="education"
-      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-24"
+      className="relative isolate scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-24"
       aria-label="Education"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBotanicalAccent variant="education" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SlideHeader
             badge="05 · Journey — Education"

@@ -12,6 +12,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SectionBotanicalAccent from '../components/SectionBotanicalAccent';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { contactData, languagesData, personalInfo } from '../data/portfolioData';
@@ -101,10 +102,11 @@ export default function ContactSlide() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
+      className="relative isolate scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
       aria-label="Contact"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBotanicalAccent variant="contact" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SlideHeader
             badge="07 · Get In Touch"

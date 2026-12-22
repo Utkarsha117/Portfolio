@@ -10,7 +10,7 @@ export const personalInfo = {
   phoneHref: 'tel:+917058609556',
   resumePath: '/resume.pdf',
   heroDescription:
-    'Passionate about technology, problem-solving, and building practical solutions through software development, data analysis, and machine learning.',
+    'I enjoy building practical software solutions and exploring how technology can solve real-world problems. My interests span software development, data-driven applications, and machine learning.',
   socials: [
     {
       label: 'GitHub',
@@ -41,10 +41,10 @@ export const personalInfo = {
 
 export const aboutData = {
   summary:
-    'I am an Information Technology undergraduate at Government College of Engineering, Karad, with hands-on experience building web and machine-learning projects. I am familiar with C++, Python, data structures, databases, and frontend development. I enjoy learning new technologies, solving problems, and developing practical software solutions.',
+    "I'm an Information Technology undergraduate at Government College of Engineering, Karad. I enjoy problem-solving, learning new technologies, and building projects that connect technical concepts with real-world applications.",
   highlights: [
     {
-      title: '250+ Coding Problems',
+      title: 'Coding Problems',
       description: 'Solved across coding practice platforms including CodeChef and GeeksforGeeks.',
       tag: 'Problem Solving',
     },
@@ -232,7 +232,7 @@ export const certificationsData = [
   'Participated in Smart India Hackathon (SIH)',
   'Participated in CodeSprint Coding Competition',
   'Attended a 14-hour AI workshop by Vaibhav Sisinty',
-  'Solved 250+ problems across coding practice platforms',
+  'Solved problems across coding practice platforms',
 ];
 
 export const achievementsData = [
