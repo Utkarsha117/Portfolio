@@ -1,43 +1,52 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { loadGsap } from '../animation/gsapRuntime';
 
 export default function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setVisible(true);
-      return undefined;
-    }
+    if (!ref.current) return undefined;
 
-    const node = ref.current;
-    if (!node) return undefined;
+    if (reducedMotion) return undefined;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
+    let active = true;
+    let context;
+
+    loadGsap().then(({ gsap }) => {
+      if (!active || !ref.current) return;
+
+      context = gsap.context(() => {
+        gsap.fromTo(
+          ref.current,
+          { autoAlpha: 0, y: 30, scale: 0.99 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.85,
+            delay: delay / 1000,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+            scrollTrigger: {
+              trigger: ref.current,
+              start: 'top 88%',
+              once: true,
+            },
           }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
+        );
+      }, ref);
+    });
 
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      active = false;
+      context?.revert();
+    };
+  }, [delay, reducedMotion]);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
-      } ${className}`}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

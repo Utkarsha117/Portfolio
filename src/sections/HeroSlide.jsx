@@ -13,11 +13,11 @@ export default function HeroSlide({ onNavigate }) {
   return (
     <section
       id="home"
-      className="bg-[#0B0B0B] pt-2 pb-16 sm:pt-4 sm:pb-24"
+      className="bg-transparent pt-2 pb-16 sm:pt-4 sm:pb-24"
       aria-label="Home"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative grid min-h-[calc(100vh-7.5rem)] grid-cols-1 items-center overflow-hidden rounded-3xl border border-[#393126] bg-[#100F0D] lg:grid-cols-12">
+        <div className="relative grid min-h-[calc(100vh-7.5rem)] grid-cols-1 items-center overflow-hidden rounded-3xl border border-[#393126] bg-[#100F0D]/70 lg:grid-cols-12">
           {/* Subtle atmospheric champagne gold glow */}
           <div
             aria-hidden="true"
@@ -49,16 +49,16 @@ export default function HeroSlide({ onNavigate }) {
 
             {/* Bottom Hero Display Block */}
             <div>
-              <h1 className="intro-step-3 font-serif-display text-4xl font-normal leading-[1.03] tracking-[-0.015em] text-[#F5F1E8] sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]">
-                Utkarsha Ramchandra{' '}
-                <span className="text-[#D4AF70]">Ghanvat.</span>
+              <h1 className="intro-step-3 font-serif-display text-3xl font-normal leading-[1.08] tracking-[-0.015em] text-[#F5F1E8] sm:text-4xl lg:text-[2.7rem] xl:text-[3.2rem]">
+                <span className="block lg:whitespace-nowrap">Utkarsha Ramchandra</span>
+                <span className="block text-[#D4AF70]">Ghanvat.</span>
               </h1>
 
-              <p className="intro-step-4 mt-3 font-serif-display text-xl font-normal text-[#E8C98A] sm:text-2xl">
+              <p className="intro-step-4 mt-3.5 text-sm font-medium tracking-[0.01em] text-[#E8C98A] sm:text-base">
                 {personalInfo.role}
               </p>
 
-              <p className="intro-step-4 mt-4 max-w-lg text-sm leading-[1.75] text-[#B8B4AD]">
+              <p className="intro-step-4 mt-3.5 max-w-lg text-sm leading-[1.75] text-[#B8B4AD] sm:text-[15px]">
                 {personalInfo.heroDescription}
               </p>
 
@@ -109,7 +109,7 @@ export default function HeroSlide({ onNavigate }) {
           </div>
 
           {/* Right Column: Circular Black & Gold Portrait with Subtle Orbit Ring */}
-          <div className="relative flex items-center justify-center px-6 pt-4 pb-12 sm:p-10 lg:col-span-6 lg:p-12">
+          <div className="relative z-10 flex items-center justify-center px-6 pt-4 pb-12 sm:p-10 lg:col-span-6 lg:p-12">
             {/* Soft warm radial aura behind portrait */}
             <div
               aria-hidden="true"

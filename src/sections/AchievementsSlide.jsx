@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Award, Download, Eye, Sparkles, Trophy, X } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SectionBotanicalAccent from '../components/SectionBotanicalAccent';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import {
@@ -95,10 +96,11 @@ export default function AchievementsSlide() {
   return (
     <section
       id="achievements"
-      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#0B0B0B] py-20 sm:py-24"
+      className="relative isolate scroll-mt-20 border-t border-[#393126]/70 bg-[#0B0B0B] py-20 sm:py-24"
       aria-label="Certifications and Achievements"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBotanicalAccent variant="achievements" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SlideHeader
             badge="06 · Journey — Credentials & Honors"

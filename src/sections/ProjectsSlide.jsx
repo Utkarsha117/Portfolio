@@ -1,5 +1,6 @@
 import { ArrowUpRight, FolderGit2 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SectionBotanicalAccent from '../components/SectionBotanicalAccent';
 import SectionCard from '../components/SectionCard';
 import SlideHeader from '../components/SlideHeader';
 import { projectsData } from '../data/portfolioData';
@@ -8,16 +9,17 @@ export default function ProjectsSlide() {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
+      className="relative isolate scroll-mt-20 border-t border-[#393126]/70 bg-[#141414] py-20 sm:py-28"
       aria-label="Projects"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBotanicalAccent variant="projects" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SlideHeader
             badge="03 · Selected Work"
             title="Featured"
             highlightWord="Projects"
-            subtitle="Practical software and machine learning applications built with OCR, Firebase, Python, and Random Forest evaluation."
+            subtitle="Selected projects where I turn ideas into practical applications, experiment with technology, and solve meaningful problems."
           />
         </Reveal>
 
@@ -26,7 +28,7 @@ export default function ProjectsSlide() {
             <Reveal key={project.id} delay={index * 100}>
               <SectionCard
                 variant="dark"
-                className="flex h-full flex-col p-7 sm:p-9"
+                className="project-card flex h-full flex-col p-7 sm:p-9"
               >
                 <div className="flex items-center justify-between gap-4 border-b border-[#393126] pb-5">
                   <div className="flex items-center gap-3">
